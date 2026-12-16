@@ -23,7 +23,7 @@
 
 /* Backend URL: local when running on your computer, Render when live. */
 const KIVIX_LOCAL_API = "http://localhost:5000/api";
-const KIVIX_LIVE_API = "https://YOUR-BACKEND-URL.onrender.com/api";
+const KIVIX_LIVE_API = "https://qorvian-backend.onrender.com/api";
 const KIVIX_IS_LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(
   window.location.hostname,
 );
