@@ -1,0 +1,8 @@
+/* Accessibility (WCAG AA) colour-contrast fixes — loaded after every page's own CSS. */
+:root { --muted: #6b6b6b; }                      /* secondary text on light surfaces: 5.3:1 on white */
+.carousel-track a.promo-card .price .old-price { color: #a8a8a8; }       /* struck-out price on the dark promo card */
+.product-grid .product-card .card-actions .add-to-cart-btn { color: var(--red-deep); }     /* brand-red text on white was only 3.2:1 */
+main.container .pdp .pdp-info p.eyebrow { color: var(--red-deep); }
+.checkout-steps li:not(.active) .step-label { color: #a8a8a8; }
+.verified-tag { color: #126a33; }
+.review-avatar { background: linear-gradient(135deg, #d63b25, #b02a18); }  /* white initials: 5.5:1+ */

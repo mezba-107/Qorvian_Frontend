@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Confirm your email</title>
+    <style>
+      body { font-family: system-ui, sans-serif; background: #f4f4f4; margin: 0; display: grid; place-items: center; min-height: 100vh; }
+      .card { background: #fff; padding: 36px 32px; border-radius: 16px; max-width: 420px; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+      a.btn { display: inline-block; margin-top: 18px; padding: 12px 26px; border-radius: 999px; background: #ff523b; color: #fff; text-decoration: none; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2 id="title">Confirming your email…</h2>
+      <p id="msg">One moment.</p>
+      <a class="btn" href="/">Back to the store</a>
+    </div>
+    <script src="/data.js"></script>
+    <script>
+      (async function () {
+        const token = new URLSearchParams(location.search).get("token") || "";
+        const result = await confirmEmailToken(token);
+        document.getElementById("title").textContent = result.error ? "Couldn't confirm" : "Email confirmed ✓";
+        document.getElementById("msg").textContent = result.error || "Thanks! Your email address is now confirmed.";
+      })();
+    </script>
+  </body>
+</html>

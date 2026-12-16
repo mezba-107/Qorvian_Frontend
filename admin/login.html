@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Qorvian store administration." />
+    <title>Admin Login — QORVIAN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <link rel="stylesheet" href="/loading.css" />
+    <script src="/loading.js"></script>
+  </head>
+  <body class="admin-body">
+    <div class="admin-login-wrap">
+      <div class="admin-login-card">
+        <div class="logo">
+          <img src="/assets/logo-full-dark.png" alt="QORVIAN" class="mark-img" />
+          <span class="sub">ADMIN PANEL</span>
+        </div>
+        <h2>Sign in to manage QORVIAN</h2>
+
+        <div class="admin-login-error" data-login-error></div>
+
+        <form data-login-form>
+          <div class="field">
+            <label>Email</label>
+            <input
+              type="email"
+              name="email"
+              placeholder="you@company.com"
+              required
+            />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input
+              type="password"
+              name="password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="/data.js"></script>
+    <script>
+      const form = document.querySelector("[data-login-form]");
+      const errorBox = document.querySelector("[data-login-error]");
+      enablePasswordToggles(document);
+
+      const waitHint = document.createElement("div");
+      waitHint.className = "ksk-login-wait";
+      waitHint.textContent =
+        "The server is waking up — this can take up to a minute. Please wait…";
+      form.appendChild(waitHint);
+
+      // Already logged in? Skip straight to the dashboard — but only
+      // once the saved token is actually confirmed valid with the
+      // server. Blindly trusting "a token exists in localStorage" was
+      // the bug: if the token had gone stale (or the server hiccuped)
+      // this page would redirect to /admin/index.html, that page would
+      // fail to validate it and bounce straight back here, and this
+      // page would send it away again — an endless redirect loop that
+      // looked like the page "kept refreshing itself". Awaiting a real
+      // server check here breaks that loop for good.
+      (async function () {
+        if (!getAdminToken()) return;
+        const admin = await bootstrapAdminSession();
+        if (admin) {
+          window.location.href = "/admin/index.html";
+        }
+      })();
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const email = fd.get("email").trim();
+        const password = fd.get("password");
+
+        // "signing in" state: shimmering fields + spinner button, and a
+        // hint if the server (free hosting) is slow to wake up.
+        const card = form.closest(".admin-login-card");
+        const btn = form.querySelector('button[type="submit"]');
+        const btnText = btn.textContent;
+        errorBox.classList.remove("show");
+        card.classList.add("is-loading");
+        btn.classList.add("is-busy");
+        btn.textContent = "Signing in…";
+        btn.disabled = true;
+        waitHint.classList.remove("show");
+        const hintTimer = setTimeout(() => waitHint.classList.add("show"), 4000);
+
+        try {
+          let result = await adminLogin(email, password);
+          if (result && result.requires2fa) {
+            // Two-step login: ask for the authenticator (or recovery) code.
+            clearTimeout(hintTimer);
+            waitHint.classList.remove("show");
+            card.classList.remove("is-loading");
+            btn.classList.remove("is-busy");
+            btn.textContent = btnText;
+            btn.disabled = false;
+            const code = window.prompt("Enter the 6-digit code from your authenticator app (or a recovery code):");
+            if (!code) throw new Error("Sign-in cancelled");
+            btn.disabled = true;
+            btn.textContent = "Checking…";
+            result = await adminLogin2fa(result.challenge, code.trim());
+          }
+          window.location.href = "/admin/index.html";
+        } catch (err) {
+          clearTimeout(hintTimer);
+          waitHint.classList.remove("show");
+          card.classList.remove("is-loading");
+          btn.classList.remove("is-busy");
+          btn.textContent = btnText;
+          btn.disabled = false;
+          errorBox.textContent = err.message || "Incorrect email or password.";
+          errorBox.classList.add("show");
+        }
+      });
+    </script>
+  </body>
+</html>

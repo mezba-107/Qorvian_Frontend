@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /Account/
+Disallow: /Checkout/
+
+Sitemap: https://YOUR-DOMAIN/sitemap.xml
