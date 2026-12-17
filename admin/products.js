@@ -388,6 +388,7 @@
   confirmEl.className = "admin-confirm-overlay";
   confirmEl.innerHTML = `
     <div class="admin-confirm" role="alertdialog" aria-modal="true">
+      <div class="admin-confirm-icon">!</div>
       <h4>Discard changes?</h4>
       <p>You have unsaved changes. If you leave now, everything you entered will be lost.</p>
       <div class="admin-confirm-actions">
