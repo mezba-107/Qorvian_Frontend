@@ -67,7 +67,7 @@ function enablePasswordToggles(root) {
   (root || document)
     .querySelectorAll('input[type="password"]')
     .forEach((input) => {
-      if (input.closest(".pw-wrap")) return; // already wrapped, skip
+      if (input.closest(".pw-wrap")) return;
       const wrap = document.createElement("div");
       wrap.className = "pw-wrap";
       input.parentNode.insertBefore(wrap, input);

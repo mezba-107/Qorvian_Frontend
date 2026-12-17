@@ -4,4 +4,4 @@ Disallow: /admin/
 Disallow: /Account/
 Disallow: /Checkout/
 
-Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://qorviantech.vercel.app/sitemap.xml

@@ -1,9 +1,11 @@
 // Builds sitemap.xml with the static pages AND every product page.
-// Run before each deploy:  node generate-sitemap.js https://your-domain.com https://your-api.onrender.com/api
+// Run before each deploy:  node generate-sitemap.js https://qorviantech.vercel.app.com https://your-api.onrender.com/api
 const fs = require("fs");
 const [site, api] = process.argv.slice(2);
 if (!site || !api) {
-  console.log("Usage: node generate-sitemap.js https://your-domain.com https://your-api.onrender.com/api");
+  console.log(
+    "Usage: node generate-sitemap.js https://qorviantech.vercel.app.com https://your-api.onrender.com/api",
+  );
   process.exit(1);
 }
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -19,12 +21,24 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
     ["/about.html", "yearly", "0.5"],
     ["/privacy.html", "yearly", "0.3"],
     ["/terms.html", "yearly", "0.3"],
-    ...products.map((p) => [`/Products/Product%20details.html?id=${p.id || p._id}`, "weekly", "0.8"]),
+    ...products.map((p) => [
+      `/Products/Product%20details.html?id=${p.id || p._id}`,
+      "weekly",
+      "0.8",
+    ]),
   ];
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls.map(([u, f, p]) => `  <url><loc>${esc(base + u)}</loc><changefreq>${f}</changefreq><priority>${p}</priority></url>`).join("\n") +
+    urls
+      .map(
+        ([u, f, p]) =>
+          `  <url><loc>${esc(base + u)}</loc><changefreq>${f}</changefreq><priority>${p}</priority></url>`,
+      )
+      .join("\n") +
     `\n</urlset>\n`;
   fs.writeFileSync("sitemap.xml", xml);
   console.log(`sitemap.xml written with ${urls.length} URLs`);
-})().catch((e) => { console.error(e.message); process.exit(1); });
+})().catch((e) => {
+  console.error(e.message);
+  process.exit(1);
+});
