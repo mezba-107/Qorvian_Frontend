@@ -361,20 +361,77 @@
     renderStockGrid();
     overlay.classList.add("show");
     document.body.style.overflow = "hidden";
+    formSnapshot = getFormState();
   }
   function closeModal() {
+    hideDiscardConfirm();
     overlay.classList.remove("show");
     document.body.style.overflow = "";
   }
+
+  // ---- unsaved-changes guard ----
+  // Snapshot of everything the admin can change in the form, taken when the
+  // modal opens. If it differs when they try to close, ask before discarding.
+  let formSnapshot = "";
+  function getFormState() {
+    const data = {};
+    new FormData(form).forEach((v, k) => {
+      if (typeof v === "string") data[k] = v;
+    });
+    return JSON.stringify({ data, mainImage, gallery, stockMap });
+  }
+  function isDirty() {
+    return getFormState() !== formSnapshot;
+  }
+
+  const confirmEl = document.createElement("div");
+  confirmEl.className = "admin-confirm-overlay";
+  confirmEl.innerHTML = `
+    <div class="admin-confirm" role="alertdialog" aria-modal="true">
+      <h4>Discard changes?</h4>
+      <p>You have unsaved changes. If you leave now, everything you entered will be lost.</p>
+      <div class="admin-confirm-actions">
+        <button type="button" class="btn btn-secondary" data-confirm-keep>Keep editing</button>
+        <button type="button" class="btn btn-primary" data-confirm-discard>Discard</button>
+      </div>
+    </div>`;
+  document.body.appendChild(confirmEl);
+  function showDiscardConfirm() {
+    confirmEl.classList.add("show");
+  }
+  function hideDiscardConfirm() {
+    confirmEl.classList.remove("show");
+  }
+  confirmEl
+    .querySelector("[data-confirm-keep]")
+    .addEventListener("click", hideDiscardConfirm);
+  confirmEl
+    .querySelector("[data-confirm-discard]")
+    .addEventListener("click", closeModal);
+  confirmEl.addEventListener("click", (e) => {
+    if (e.target === confirmEl) hideDiscardConfirm();
+  });
+
+  // Called for Cancel, outside click and Esc. Save still uses closeModal().
+  function requestClose() {
+    if (confirmEl.classList.contains("show")) return;
+    if (isDirty()) showDiscardConfirm();
+    else closeModal();
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !overlay.classList.contains("show")) return;
+    if (confirmEl.classList.contains("show")) hideDiscardConfirm();
+    else requestClose();
+  });
 
   document
     .querySelector("[data-open-add-product]")
     .addEventListener("click", () => openModal(null));
   document
     .querySelectorAll("[data-close-product-modal]")
-    .forEach((btn) => btn.addEventListener("click", closeModal));
+    .forEach((btn) => btn.addEventListener("click", requestClose));
   overlay.addEventListener("click", (e) => {
-    if (e.target === overlay) closeModal();
+    if (e.target === overlay) requestClose();
   });
 
   form.toneColor.addEventListener("input", () => {
