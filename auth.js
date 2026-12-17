@@ -16,7 +16,7 @@
    with Google" buttons will explain that setup isn't finished
    yet instead of silently failing. */
 const GOOGLE_CLIENT_ID =
-  "791397117744-t8asq7vf0p2v4llh0ljs7vh3m3tbdks3.apps.googleusercontent.com";
+  "791397117744-bbrihd1ie0m7v44604r2sk545jhj7mgb.apps.googleusercontent.com";
 
 /* Lazily loads Google's Identity Services script (once per page) and
    hands back a token client whose requestAccessToken() opens Google's
@@ -246,7 +246,12 @@ function buildAuthModal() {
           showToast("Please enter your mobile number");
           return;
         }
-        if (!password || password.length < 8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+        if (
+          !password ||
+          password.length < 8 ||
+          !/[A-Za-z]/.test(password) ||
+          !/[0-9]/.test(password)
+        ) {
           showToast("Password must be 8+ characters with letters and numbers");
           return;
         }
