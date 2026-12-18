@@ -1420,3 +1420,75 @@ body.admin-body {
   padding-left: 12px;
   padding-right: 12px;
 }
+
+/* ---------- slim scrollbar for admin modals ---------- */
+.admin-modal::-webkit-scrollbar {
+  width: 10px;
+}
+.admin-modal::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 18px 0; /* keeps the bar clear of the rounded corners */
+}
+.admin-modal::-webkit-scrollbar-thumb {
+  background: rgba(11, 11, 12, 0.18);
+  border-radius: 999px;
+  border: 3px solid transparent; /* makes the thumb look thin + floating */
+  background-clip: content-box;
+}
+.admin-modal::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 82, 59, 0.75);
+  background-clip: content-box;
+}
+.admin-modal::-webkit-scrollbar-button {
+  display: none; /* removes the little up/down arrows */
+}
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  .admin-modal {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(11, 11, 12, 0.25) transparent;
+  }
+}
+
+/* ---------- multi-category picker (product form) ---------- */
+.cat-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 2px 0;
+}
+.cat-pick {
+  position: relative;
+  cursor: pointer;
+}
+.cat-pick input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.cat-pick span {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1.5px solid var(--line, #e4e4e4);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+.cat-pick:hover span {
+  border-color: #ff523b;
+}
+.cat-pick input:checked + span {
+  background: #ff523b;
+  border-color: #ff523b;
+  color: #fff;
+}
+.cat-pick input:focus-visible + span {
+  outline: 2px solid #0b0b0c;
+  outline-offset: 2px;
+}

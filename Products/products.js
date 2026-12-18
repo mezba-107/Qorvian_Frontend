@@ -99,7 +99,7 @@ let currentPriceSort = "default";
 function filterProducts(f) {
   if (f === "all") return PRODUCTS;
   if (f === "offers") return PRODUCTS.filter((p) => p.discount);
-  return PRODUCTS.filter((p) => p.category === f);
+  return PRODUCTS.filter((p) => (p.categories || [p.category]).includes(f));
 }
 
 function sortByPrice(list, mode) {

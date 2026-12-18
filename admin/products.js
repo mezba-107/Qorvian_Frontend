@@ -211,7 +211,9 @@
         !q ||
         p.name.toLowerCase().includes(q) ||
         (p.brand || "").toLowerCase().includes(q) ||
-        (p.category || "").toLowerCase().includes(q),
+        (p.categories || [p.category || ""]).some((c) =>
+          (c || "").toLowerCase().includes(q),
+        ),
     );
 
     countEl.textContent = PRODUCTS.length;
@@ -237,8 +239,13 @@
           </div>
         </td>
         <td data-label="Category">${
-          p.category
-            ? `<span class="admin-badge approved">${escapeHTML(p.category)}</span>`
+          (p.categories || []).length
+            ? p.categories
+                .map(
+                  (c) =>
+                    `<span class="admin-badge approved" style="margin:0 4px 4px 0">${escapeHTML(c)}</span>`,
+                )
+                .join("")
             : "—"
         }${p.brand ? `<div class="cell-sub">${escapeHTML(p.brand)}</div>` : ""}</td>
         <td data-label="Price" class="cell-name"><div class="admin-price-stack"><span>${formatBDT(p.price)}</span>${
@@ -259,23 +266,28 @@
       .join("");
   }
 
-  /* ---------- category dropdown (+ inline "New category") ---------- */
-  const catSelect = form.category;
+  /* ---------- category picker (several allowed) + inline "New category" ---------- */
+  const catPicks = document.querySelector("[data-category-picks]");
   const newCatToggle = document.querySelector("[data-new-cat-toggle]");
   const newCatRow = document.querySelector("[data-new-cat-row]");
   const newCatInput = document.querySelector("[data-new-cat-input]");
   const newCatSave = document.querySelector("[data-new-cat-save]");
 
-  function fillCategorySelect(selected) {
-    catSelect.innerHTML =
-      `<option value="">No category</option>` +
-      CATEGORIES.map(
-        (c) =>
-          `<option value="${escapeHTML(c.name).replace(/"/g, "&quot;")}">${escapeHTML(c.name)}</option>`,
-      ).join("");
-    catSelect.value = selected || "";
-    // a product whose category was deleted just falls back to "No category"
-    if (catSelect.value !== (selected || "")) catSelect.value = "";
+  function getPickedCategories() {
+    return [...catPicks.querySelectorAll("input:checked")].map((i) => i.value);
+  }
+  // selected = array of category names to tick. A deleted category simply
+  // isn't in the list any more, so it drops out on its own.
+  function fillCategoryPicks(selected) {
+    const picked = new Set(selected || []);
+    if (!CATEGORIES.length) {
+      catPicks.innerHTML = `<span class="cell-sub">No categories yet — add one below.</span>`;
+      return;
+    }
+    catPicks.innerHTML = CATEGORIES.map(
+      (c) =>
+        `<label class="cat-pick"><input type="checkbox" name="categories" value="${escapeHTML(c.name).replace(/"/g, "&quot;")}"${picked.has(c.name) ? " checked" : ""} /><span>${escapeHTML(c.name)}</span></label>`,
+    ).join("");
   }
   function hideNewCategoryRow() {
     newCatRow.style.display = "none";
@@ -294,7 +306,7 @@
     );
     try {
       const cat = existing || (await addCategory(name));
-      fillCategorySelect(cat.name);
+      fillCategoryPicks([...new Set([...getPickedCategories(), cat.name])]);
       hideNewCategoryRow();
       showToast(existing ? "Category selected" : "Category added");
     } catch (err) {
@@ -316,7 +328,7 @@
       form.id.value = product.id;
       form.name.value = product.name;
       form.brand.value = product.brand || "";
-      fillCategorySelect(product.category || "");
+      fillCategoryPicks(product.categories || []);
       form.tag.value = product.tag || "";
       // Show Normal Price (higher) + Discount Price (lower) like the labels say.
       const hi = Math.max(product.price || 0, product.oldPrice || 0);
@@ -344,7 +356,7 @@
     } else {
       modalTitle.textContent = "Add Product";
       form.id.value = "";
-      fillCategorySelect("");
+      fillCategoryPicks([]);
       form.tone.value = "#1a1a1a";
       form.toneColor.value = "#1a1a1a";
       mainImage = "";
@@ -376,7 +388,9 @@
   function getFormState() {
     const data = {};
     new FormData(form).forEach((v, k) => {
-      if (typeof v === "string") data[k] = v;
+      if (typeof v !== "string") return;
+      // checkboxes (categories) share one name — keep all of them
+      data[k] = k in data ? [].concat(data[k], v) : v;
     });
     return JSON.stringify({ data, mainImage, gallery, stockMap });
   }
@@ -503,7 +517,8 @@
     const payload = {
       name: fd.get("name").trim(),
       brand: fd.get("brand").trim(),
-      category: (fd.get("category") || "").trim(),
+      categories: fd.getAll("categories").map((c) => String(c).trim()).filter(Boolean),
+      category: (fd.getAll("categories")[0] || "").trim(),
       tag: fd.get("tag").trim(),
       price,
       oldPrice,

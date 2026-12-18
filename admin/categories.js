@@ -20,7 +20,8 @@
   const canDelete = admin.role !== "Mod";
 
   function productCount(name) {
-    return PRODUCTS.filter((p) => p.category === name).length;
+    return PRODUCTS.filter((p) => (p.categories || [p.category]).includes(name))
+      .length;
   }
 
   function render() {

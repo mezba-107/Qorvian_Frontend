@@ -316,6 +316,12 @@ let PRODUCTS = [];
 // price and the discount % always matches, even for older saved products.
 function normalizeProductPricing(p) {
   if (!p) return p;
+  // A product can be in several categories: p.categories is always an array.
+  // Older products only have the single p.category — fold it in.
+  const cats = Array.isArray(p.categories) ? p.categories.filter(Boolean) : [];
+  if (!cats.length && p.category) cats.push(p.category);
+  p.categories = cats;
+  p.category = cats[0] || "";
   const a = Number(p.price) || 0;
   const b = Number(p.oldPrice) || 0;
   if (a && b && a !== b) {
@@ -393,7 +399,10 @@ async function renameCategory(id, name) {
   if (old && old.name !== updated.name) {
     // products follow the rename server-side — mirror it in the cache
     PRODUCTS.forEach((p) => {
-      if (p.category === old.name) p.category = updated.name;
+      p.categories = (p.categories || []).map((c) =>
+        c === old.name ? updated.name : c,
+      );
+      p.category = p.categories[0] || "";
     });
   }
   CATEGORIES = CATEGORIES.map((c) =>
@@ -406,7 +415,8 @@ async function deleteCategory(id) {
   const old = CATEGORIES.find((c) => String(c.id) === String(id));
   if (old) {
     PRODUCTS.forEach((p) => {
-      if (p.category === old.name) p.category = "";
+      p.categories = (p.categories || []).filter((c) => c !== old.name);
+      p.category = p.categories[0] || "";
     });
   }
   CATEGORIES = CATEGORIES.filter((c) => String(c.id) !== String(id));
