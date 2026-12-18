@@ -838,8 +838,33 @@ body.admin-body {
 .admin-customer-detail-orders {
   display: grid;
   gap: 8px;
-  max-height: 220px;
-  overflow-y: auto;
+}
+.admin-customer-detail-order[hidden] {
+  display: none;
+}
+.admin-customer-detail-order > :last-child {
+  min-width: 84px;
+  text-align: right;
+}
+.admin-orders-toggle {
+  justify-self: center;
+  margin-top: 2px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+.admin-orders-toggle:hover {
+  border-color: #ff523b;
+  color: #d63b25;
 }
 .admin-customer-detail-order {
   display: flex;
@@ -1312,6 +1337,18 @@ body.admin-body {
   max-width: 420px;
   position: relative;
   text-align: left;
+  /* never taller than the screen — scroll inside instead of running off it */
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.admin-profile-modal::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 .admin-profile-modal-close {
   position: absolute;

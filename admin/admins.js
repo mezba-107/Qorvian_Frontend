@@ -46,7 +46,8 @@
     const isSuperAdmin = a.role === "Super Admin";
     const isLastAdmin = a.role === "Admin" && adminCount() <= 1;
     const isLastSuperAdmin =
-      isSuperAdmin && ADMINS.filter((x) => x.role === "Super Admin").length <= 1;
+      isSuperAdmin &&
+      ADMINS.filter((x) => x.role === "Super Admin").length <= 1;
     const iAmSuperAdmin = admin.role === "Super Admin";
     const roleCls = ROLE_BADGE_CLASS[a.role] || "role-mod";
     const toggleLabel = a.role === "Admin" ? "Make Mod" : "Make Admin";
@@ -191,7 +192,9 @@
             : "Admin";
         if (
           isDemoteSuper &&
-          !(await confirmDialog(`Remove ${target.name}'s Super Admin status? They'll become a regular Admin.`))
+          !(await confirmDialog(
+            `Remove ${target.name}'s Super Admin status? They'll become a regular Admin.`,
+          ))
         )
           return;
         try {
@@ -210,7 +213,10 @@
           (a) => String(a.id) === deleteBtn.dataset.deleteAdmin,
         );
         if (!target) return;
-        if (!(await confirmDialog(`Remove ${target.name} from the admin team?`))) return;
+        if (
+          !(await confirmDialog(`Remove ${target.name} from the admin team?`))
+        )
+          return;
         try {
           await deleteAdmin(target.id);
         } catch (err) {
@@ -326,7 +332,10 @@
 
     if (newRole === "Admin" || newRole === "Mod") {
       if (
-        !(await confirmDialog(`Give ${customer.name} ${newRole} access to the admin panel?`, { danger: false, confirmText: "Yes, give access" }))
+        !(await confirmDialog(
+          `Give ${customer.name} ${newRole} access to the admin panel?`,
+          { danger: false, confirmText: "Yes, give access" },
+        ))
       ) {
         select.value = oldRole;
         return;
@@ -351,7 +360,12 @@
   });
 
   /* ---- customer detail modal: name, id, contact, addresses, orders ---- */
-  const STATUS_LABELS = { Pending: "Pending", Approved: "Processing", Done: "Delivered", Cancelled: "Cancelled" };
+  const STATUS_LABELS = {
+    Pending: "Pending",
+    Approved: "Processing",
+    Done: "Delivered",
+    Cancelled: "Cancelled",
+  };
 
   async function showCustomerModal(c) {
     const overlay = document.createElement("div");
@@ -427,6 +441,7 @@
       </div>`;
     document.body.appendChild(overlay);
     document.body.style.overflow = "hidden";
+    const ORDERS_PREVIEW = 3;
 
     function close() {
       overlay.classList.remove("show");
@@ -436,7 +451,9 @@
     overlay.addEventListener("click", (e) => {
       if (e.target === overlay) close();
     });
-    overlay.querySelector("[data-close-customer-modal]").addEventListener("click", close);
+    overlay
+      .querySelector("[data-close-customer-modal]")
+      .addEventListener("click", close);
     requestAnimationFrame(() => overlay.classList.add("show"));
 
     try {
@@ -446,7 +463,7 @@
       countEl.textContent = `(${orders.length})`;
       listEl.innerHTML = orders.length
         ? orders
-            .map((o) => {
+            .map((o, i) => {
               let discountTag = "";
               if (o.loyaltyRewardApplied && o.loyaltyDiscount) {
                 discountTag = `<span class="admin-discount-tag loyalty">🎁 Loyalty −${formatBDT(o.loyaltyDiscount)}</span>`;
@@ -454,7 +471,7 @@
                 discountTag = `<span class="admin-discount-tag">🏷️ ${o.couponCode || "Coupon"} −${formatBDT(o.discount)}</span>`;
               }
               return `
-          <div class="admin-customer-detail-order">
+          <div class="admin-customer-detail-order"${i >= ORDERS_PREVIEW ? " data-order-extra hidden" : ""}>
             <div>
               <strong>${o.displayId || `#${String(o.id).slice(-6).toUpperCase()}`}</strong>
               <span class="cell-sub">${new Date(o.date).toLocaleDateString()}</span>
@@ -466,6 +483,23 @@
             })
             .join("")
         : `<p class="cell-sub">This customer hasn't placed any orders yet.</p>`;
+
+      // Show the latest few orders; the rest sit behind one button instead
+      // of an inner scrollbar.
+      if (orders.length > ORDERS_PREVIEW) {
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "admin-orders-toggle";
+        const moreLabel = `Show all ${orders.length} orders`;
+        toggle.textContent = moreLabel;
+        toggle.addEventListener("click", () => {
+          const extras = listEl.querySelectorAll("[data-order-extra]");
+          const opening = extras[0].hidden;
+          extras.forEach((el) => (el.hidden = !opening));
+          toggle.textContent = opening ? "Show less" : moreLabel;
+        });
+        listEl.appendChild(toggle);
+      }
     } catch (err) {
       overlay.querySelector("[data-customer-order-list]").innerHTML =
         `<p class="cell-sub">Couldn't load order history.</p>`;
@@ -487,7 +521,8 @@
       (c) => String(c.id) === btn.dataset.removeCustomer,
     );
     if (!customer) return;
-    if (!(await confirmDialog(`Remove ${customer.name}'s customer account?`))) return;
+    if (!(await confirmDialog(`Remove ${customer.name}'s customer account?`)))
+      return;
     try {
       await deleteCustomer(customer.id);
     } catch (err) {
