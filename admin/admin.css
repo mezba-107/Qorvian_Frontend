@@ -1421,33 +1421,15 @@ body.admin-body {
   padding-right: 12px;
 }
 
-/* ---------- slim scrollbar for admin modals ---------- */
+/* ---------- hidden scrollbar for admin modals (still scrolls) ---------- */
+.admin-modal {
+  scrollbar-width: none; /* Firefox + new Chrome/Brave */
+  -ms-overflow-style: none;
+}
 .admin-modal::-webkit-scrollbar {
-  width: 10px;
-}
-.admin-modal::-webkit-scrollbar-track {
-  background: transparent;
-  margin: 18px 0; /* keeps the bar clear of the rounded corners */
-}
-.admin-modal::-webkit-scrollbar-thumb {
-  background: rgba(11, 11, 12, 0.18);
-  border-radius: 999px;
-  border: 3px solid transparent; /* makes the thumb look thin + floating */
-  background-clip: content-box;
-}
-.admin-modal::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 82, 59, 0.75);
-  background-clip: content-box;
-}
-.admin-modal::-webkit-scrollbar-button {
-  display: none; /* removes the little up/down arrows */
-}
-/* Firefox */
-@supports not selector(::-webkit-scrollbar) {
-  .admin-modal {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(11, 11, 12, 0.25) transparent;
-  }
+  display: none; /* older Chrome / Safari */
+  width: 0;
+  height: 0;
 }
 
 /* ---------- multi-category picker (product form) ---------- */
