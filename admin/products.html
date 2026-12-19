@@ -4,7 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/assets/favicon-32.png"
+    />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="robots" content="noindex, nofollow" />
@@ -73,7 +78,9 @@
               stroke-linecap="round"
               stroke-linejoin="round"
             >
-              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+              <path
+                d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"
+              />
             </svg>
             Categories
           </a>
@@ -108,7 +115,9 @@
               <path d="M12 6v6l4 2" />
             </svg>
             Pre-orders
-            <span class="admin-nav-badge" data-preorders-nav-badge hidden>0</span>
+            <span class="admin-nav-badge" data-preorders-nav-badge hidden
+              >0</span
+            >
           </a>
           <a href="/admin/reviews.html" data-admin-nav>
             <svg
@@ -284,7 +293,7 @@
               </div>
             </div>
             <div class="admin-table-wrap">
-              <table class="admin-table">
+              <table class="admin-table admin-products-table">
                 <thead>
                   <tr>
                     <th>Product</th>
@@ -327,12 +336,25 @@
               <input type="text" name="name" required />
             </div>
             <div class="field field-full">
-              <label>Categories <span class="cell-sub">(pick one or more)</span></label>
+              <label
+                >Categories
+                <span class="cell-sub">(pick one or more)</span></label
+              >
               <div class="cat-picks" data-category-picks></div>
               <button
                 type="button"
                 data-new-cat-toggle
-                style="margin-top: 6px; background: none; border: 0; padding: 0; color: var(--red-deep, #e0402b); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer"
+                style="
+                  margin-top: 6px;
+                  background: none;
+                  border: 0;
+                  padding: 0;
+                  color: var(--red-deep, #e0402b);
+                  font: inherit;
+                  font-size: 12.5px;
+                  font-weight: 600;
+                  cursor: pointer;
+                "
               >
                 + New category
               </button>
@@ -347,7 +369,9 @@
                   placeholder="Category name"
                   style="flex: 1; min-width: 0"
                 />
-                <button type="button" class="admin-btn-sm" data-new-cat-save>Add</button>
+                <button type="button" class="admin-btn-sm" data-new-cat-save>
+                  Add
+                </button>
               </div>
             </div>
             <div class="field">
@@ -363,7 +387,12 @@
               <input type="number" name="price" min="0" required />
             </div>
             <div class="field">
-              <label>Discount Price (BDT) <small style="font-weight:400;opacity:.6">(optional)</small></label>
+              <label
+                >Discount Price (BDT)
+                <small style="font-weight: 400; opacity: 0.6"
+                  >(optional)</small
+                ></label
+              >
               <input type="number" name="oldPrice" min="0" />
             </div>
             <div class="field">
@@ -476,11 +505,7 @@
             </div>
             <div class="field" data-variant-field>
               <label>Sizes (comma separated) *</label>
-              <input
-                type="text"
-                name="sizes"
-                placeholder="40, 41, 42, 43"
-              />
+              <input type="text" name="sizes" placeholder="40, 41, 42, 43" />
             </div>
             <div class="field" data-variant-field>
               <label>Default Size *</label>

@@ -91,7 +91,7 @@ function initNavToggle() {
 }
 
 /* ---------- category + price filter, out-of-stock-last sort, pagination ---------- */
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 8;
 let visibleCount = PAGE_SIZE;
 let currentCategoryFilter = "all";
 let currentPriceSort = "default";

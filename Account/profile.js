@@ -35,6 +35,11 @@ const STATUS_LABELS = {
 };
 
 let activeTab = "info";
+(function () {
+  const t = new URLSearchParams(location.search).get("tab");
+  if (["info", "addresses", "settings", "orders", "loyalty"].includes(t))
+    activeTab = t;
+})();
 let addressFormMode = null; // null | "add" | <address id string> (editing that address)
 let deleteAccountOpen = false;
 
@@ -435,56 +440,118 @@ function ordersPanelHTML(customer) {
    PANEL 5 — LOYALTY (buy 5 items, 6th at 70% off)
 =================================================== */
 function loyaltyPanelHTML(customer) {
-  const stamps = customer.loyaltyStamps || 0;
+  const TOTAL = 5;
+  const stamps = Math.min(customer.loyaltyStamps || 0, TOTAL);
   const ready = !!customer.loyaltyRewardReady;
-  const percent = ready ? 100 : Math.round((stamps / 5) * 100);
-  const gadgetIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-3.2c0-.6.35-1.1.9-1.35L9 11l4-4c.5-.5 1.3-.6 1.9-.2l1.7 1.1c.5.3.8.9.8 1.5v1.1c0 .6.3 1.1.8 1.4l3.1 1.9c.4.25.7.7.7 1.2V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M8 18v-3"/></svg>`;
-  const checkIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
-  const giftIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>`;
+  const filled = ready ? TOTAL : stamps;
+  const left = TOTAL - filled;
+  const percent = Math.round((filled / TOTAL) * 100);
+  // the connecting line runs from the first stamp towards the reward badge
+  const lineFill = ready ? 100 : (Math.max(0, filled - 1) / TOTAL) * 100;
+  const RING = 2 * Math.PI * 52;
+
+  const svg = (path, sw = 1.9) =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+  const checkIcon = svg('<path d="M20 6 9 17l-5-5"/>', 2.8);
+  const giftIcon = svg(
+    '<rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12.5h18"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  );
+  const starIcon = svg(
+    '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/>',
+  );
+  const boxIcon = svg(
+    '<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  );
+  const truckIcon = svg(
+    '<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',
+  );
+  const tagIcon = svg(
+    '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/>',
+  );
+
+  const stampsHTML = Array.from({ length: TOTAL })
+    .map((_, i) => {
+      const done = i < filled;
+      const isNext = !ready && i === filled;
+      return `
+        <div class="loyalty-step ${done ? "is-done" : ""} ${isNext ? "is-next" : ""}">
+          <div class="loyalty-stamp">${done ? checkIcon : `<span>${i + 1}</span>`}</div>
+          <small>${done ? "Collected" : isNext ? "Next up" : `Item ${i + 1}`}</small>
+        </div>`;
+    })
+    .join("");
 
   return `
-    <div class="account-card loyalty-card">
-      <div class="loyalty-card-head">
-        <span class="loyalty-card-icon">${giftIcon}</span>
-        <div>
-          <h3>Buy 5, Get the 6th at 70% Off</h3>
-          <p class="card-sub" style="margin-bottom:0">Every item delivered fills a stamp. Fill all 5 and your next item unlocks a 70% discount at checkout — then the card starts filling again.</p>
+    <div class="loyalty-wrap">
+      <section class="loyalty-hero ${ready ? "is-ready" : ""}">
+        <div class="loyalty-hero-copy">
+          <span class="loyalty-eyebrow">${starIcon} QORVIAN Loyalty</span>
+          <h3>Buy 5, get the 6th<br /><em>at 70% off</em></h3>
+          <p>Every item delivered fills a stamp. Fill all 5 and your next item unlocks a 70% discount at checkout — then the card starts filling again.</p>
+          <div class="loyalty-chips">
+            <span class="loyalty-chip">${filled} / ${TOTAL} stamps</span>
+            <span class="loyalty-chip ${ready ? "is-hot" : ""}">${
+              ready
+                ? "Reward ready to use"
+                : `${left} more ${left === 1 ? "item" : "items"} to go`
+            }</span>
+          </div>
         </div>
-      </div>
+        <div class="loyalty-ring" role="img" aria-label="${filled} of ${TOTAL} stamps collected">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52" />
+            <circle class="ring-fg" cx="60" cy="60" r="52"
+              stroke-dasharray="${RING.toFixed(1)}"
+              stroke-dashoffset="${(RING * (1 - percent / 100)).toFixed(1)}" />
+          </svg>
+          <div class="loyalty-ring-center">
+            <strong>${filled}</strong>
+            <span>of ${TOTAL}</span>
+          </div>
+        </div>
+      </section>
 
       ${
         ready
           ? `<div class="loyalty-reward-banner">
-              <span class="badge-emoji">🎉</span>
-              <span>Reward unlocked! Your next item is 70% off — check the box for it at checkout.</span>
+              <span class="loyalty-reward-icon">${giftIcon}</span>
+              <div>
+                <strong>Reward unlocked!</strong>
+                <span>Your next item is 70% off — check the box for it at checkout.</span>
+              </div>
             </div>`
           : ""
       }
 
-      <div class="loyalty-stamps">
-        ${[0, 1, 2, 3, 4]
-          .map(
-            (i) => `
-          <div class="loyalty-stamp ${i < stamps ? "filled" : ""}">
-            <span class="loyalty-stamp-index">${i + 1}</span>
-            ${i < stamps ? checkIcon : gadgetIcon}
-          </div>`,
-          )
-          .join("")}
-        <div class="loyalty-stamp loyalty-stamp-reward ${ready ? "filled" : ""}">${ready ? checkIcon : "70%"}</div>
-      </div>
+      <section class="account-card loyalty-card">
+        <div class="loyalty-card-title">
+          <h4>Your stamp card</h4>
+          <span>${percent}% complete</span>
+        </div>
+        <div class="loyalty-track">
+          <div class="loyalty-line"><i style="width:${lineFill}%"></i></div>
+          ${stampsHTML}
+          <div class="loyalty-step loyalty-step-reward ${ready ? "is-done is-ready" : ""}">
+            <div class="loyalty-stamp">${giftIcon}<b>70%</b></div>
+            <small>${ready ? "Unlocked" : "Your reward"}</small>
+          </div>
+        </div>
+      </section>
 
-      <div class="loyalty-progress-bar-wrap">
-        <div class="loyalty-progress-bar" style="width:${percent}%"></div>
-      </div>
-
-      <p class="loyalty-progress-label">
-        ${
-          ready
-            ? "5 / 5 — reward ready to use!"
-            : `${stamps} / 5 items delivered toward your next 70% off`
-        }
-      </p>
+      <section class="loyalty-how">
+        <div class="loyalty-how-item">
+          <span class="loyalty-how-icon">${boxIcon}</span>
+          <div><strong>1. Order your gadgets</strong><p>Shop as usual — no codes or sign-ups needed.</p></div>
+        </div>
+        <div class="loyalty-how-item">
+          <span class="loyalty-how-icon">${truckIcon}</span>
+          <div><strong>2. Collect a stamp</strong><p>Every item delivered fills one stamp on your card.</p></div>
+        </div>
+        <div class="loyalty-how-item">
+          <span class="loyalty-how-icon">${tagIcon}</span>
+          <div><strong>3. Unlock 70% off</strong><p>With 5 stamps, your next item is 70% off at checkout.</p></div>
+        </div>
+      </section>
     </div>`;
 }
 

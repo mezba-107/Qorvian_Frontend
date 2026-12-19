@@ -3625,3 +3625,19 @@ p {
 .main-nav a {
   white-space: nowrap;
 }
+
+/* promo carousel: swipe / drag */
+.carousel-viewport {
+  touch-action: pan-y; /* sideways = our swipe, up/down = normal page scroll */
+  cursor: grab;
+}
+.carousel-viewport.is-dragging {
+  cursor: grabbing;
+}
+.carousel-viewport.is-dragging .carousel-track {
+  user-select: none;
+}
+.carousel-track img {
+  -webkit-user-drag: none;
+  user-select: none;
+}

@@ -230,24 +230,30 @@
         (p) => `
       <tr>
         <td data-label="Product">
-          <div class="admin-cell-with-thumb">
-            <span class="admin-thumb">${productThumbHTML(p)}</span>
-            <div>
-              <div class="cell-name">${escapeHTML(p.name)}</div>
-              <div class="cell-sub">ID #${String(p.id).slice(-6).toUpperCase()}</div>
+          <div class="admin-cell-with-thumb admin-product-cell">
+            <div class="admin-product-photo">
+              <button type="button" class="admin-thumb admin-product-thumb" data-zoom-product="${p.id}" title="Click to enlarge" aria-label="Enlarge photo of ${escapeHTML(p.name).replace(/"/g, "&quot;")}">${productThumbHTML(p, "0 0 300 180", "contain")}</button>
+              ${p.discount ? `<span class="admin-product-discount">-${p.discount}%</span>` : ""}
+            </div>
+            <div class="admin-product-info">
+              <div class="cell-name admin-product-name" title="${escapeHTML(p.name).replace(/"/g, "&quot;")}">${escapeHTML(p.name)}</div>
+              <div class="admin-product-meta">
+                ${p.brand ? `<span class="admin-product-brand">${escapeHTML(p.brand)}</span>` : ""}
+                <span class="admin-product-id">#${String(p.id).slice(-6).toUpperCase()}</span>
+              </div>
             </div>
           </div>
         </td>
         <td data-label="Category">${
           (p.categories || []).length
-            ? p.categories
+            ? `<div class="admin-cat-list">${p.categories
                 .map(
                   (c) =>
-                    `<span class="admin-badge approved" style="margin:0 4px 4px 0">${escapeHTML(c)}</span>`,
+                    `<span class="admin-badge approved">${escapeHTML(c)}</span>`,
                 )
-                .join("")
+                .join("")}</div>`
             : "—"
-        }${p.brand ? `<div class="cell-sub">${escapeHTML(p.brand)}</div>` : ""}</td>
+        }</td>
         <td data-label="Price" class="cell-name"><div class="admin-price-stack"><span>${formatBDT(p.price)}</span>${
           p.oldPrice
             ? `<div class="cell-sub" style="text-decoration:line-through">${formatBDT(p.oldPrice)}</div>`
@@ -517,7 +523,10 @@
     const payload = {
       name: fd.get("name").trim(),
       brand: fd.get("brand").trim(),
-      categories: fd.getAll("categories").map((c) => String(c).trim()).filter(Boolean),
+      categories: fd
+        .getAll("categories")
+        .map((c) => String(c).trim())
+        .filter(Boolean),
       category: (fd.getAll("categories")[0] || "").trim(),
       tag: fd.get("tag").trim(),
       price,
@@ -558,5 +567,128 @@
   } catch (e) {
     showToast("Couldn't load products");
   }
+  /* ---------- click a thumbnail: photo viewer, gallery as a slideshow ---------- */
+  const zoomEl = document.createElement("div");
+  zoomEl.className = "admin-zoom-overlay";
+  zoomEl.innerHTML = `
+    <div class="admin-zoom-box" role="dialog" aria-modal="true" aria-label="Product photos">
+      <button type="button" class="admin-zoom-close" aria-label="Close">&times;</button>
+      <div class="admin-zoom-stage">
+        <div class="admin-zoom-track"></div>
+        <span class="admin-zoom-count"></span>
+        <button type="button" class="admin-zoom-nav prev" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="admin-zoom-nav next" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="admin-zoom-dots"></div>
+      <div class="admin-zoom-caption"></div>
+    </div>`;
+  document.body.appendChild(zoomEl);
+
+  const zBox = zoomEl.querySelector(".admin-zoom-box");
+  const zStage = zoomEl.querySelector(".admin-zoom-stage");
+  const zTrack = zoomEl.querySelector(".admin-zoom-track");
+  const zCount = zoomEl.querySelector(".admin-zoom-count");
+  const zDotsEl = zoomEl.querySelector(".admin-zoom-dots");
+  let zTotal = 0;
+  let zIndex = 0;
+
+  function zoomGo(i, animate = true) {
+    if (!zTotal) return;
+    zIndex = ((i % zTotal) + zTotal) % zTotal;
+    zTrack.style.transition = animate
+      ? "transform 0.35s cubic-bezier(0.65, 0, 0.35, 1)"
+      : "none";
+    zTrack.style.transform = `translateX(-${zIndex * 100}%)`;
+    zCount.textContent = `${zIndex + 1} / ${zTotal}`;
+    [...zDotsEl.children].forEach((d, di) =>
+      d.classList.toggle("active", di === zIndex),
+    );
+  }
+
+  function openZoom(p) {
+    // main photo first, then the gallery photos (no duplicates, no blanks)
+    const urls = [...new Set([p.image, ...(p.gallery || [])].filter(Boolean))];
+    const big = (u) => (typeof cldThumb === "function" ? cldThumb(u, 1100) : u);
+    zTrack.innerHTML = urls.length
+      ? urls
+          .map(
+            (u) =>
+              `<div class="admin-zoom-slide"><img src="${escapeHTML(big(u)).replace(/"/g, "&quot;")}" alt="" draggable="false" /></div>`,
+          )
+          .join("")
+      : `<div class="admin-zoom-slide">${productThumbHTML(p, "0 0 300 180", "contain")}</div>`;
+    zTotal = Math.max(urls.length, 1);
+    zDotsEl.innerHTML =
+      zTotal > 1
+        ? Array.from(
+            { length: zTotal },
+            (_, i) =>
+              `<button type="button" aria-label="Photo ${i + 1}" data-zoom-dot="${i}"></button>`,
+          ).join("")
+        : "";
+    zBox.classList.toggle("is-single", zTotal < 2);
+    zoomEl.querySelector(".admin-zoom-caption").textContent = p.name;
+    zoomEl.classList.add("show");
+    zoomGo(0, false);
+  }
+  function closeZoom() {
+    zoomEl.classList.remove("show");
+  }
+
+  zoomEl.addEventListener("click", (e) => {
+    if (e.target === zoomEl || e.target.closest(".admin-zoom-close")) {
+      closeZoom();
+      return;
+    }
+    if (e.target.closest(".admin-zoom-nav.prev")) zoomGo(zIndex - 1);
+    else if (e.target.closest(".admin-zoom-nav.next")) zoomGo(zIndex + 1);
+    const dot = e.target.closest("[data-zoom-dot]");
+    if (dot) zoomGo(Number(dot.dataset.zoomDot));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!zoomEl.classList.contains("show")) return;
+    if (e.key === "Escape") closeZoom();
+    else if (e.key === "ArrowRight") zoomGo(zIndex + 1);
+    else if (e.key === "ArrowLeft") zoomGo(zIndex - 1);
+  });
+
+  // swipe / drag with finger or mouse
+  let zDragId = null;
+  let zStartX = 0;
+  let zDx = 0;
+  zStage.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".admin-zoom-nav") || zTotal < 2) return;
+    zDragId = e.pointerId;
+    zStartX = e.clientX;
+    zDx = 0;
+    zStage.setPointerCapture(e.pointerId);
+    zTrack.style.transition = "none";
+  });
+  zStage.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== zDragId) return;
+    zDx = e.clientX - zStartX;
+    zTrack.style.transform = `translateX(calc(${-zIndex * 100}% + ${zDx}px))`;
+  });
+  function zEnd(e) {
+    if (e.pointerId !== zDragId) return;
+    zDragId = null;
+    if (Math.abs(zDx) > 50) zoomGo(zIndex + (zDx < 0 ? 1 : -1));
+    else zoomGo(zIndex);
+    zDx = 0;
+  }
+  zStage.addEventListener("pointerup", zEnd);
+  zStage.addEventListener("pointercancel", zEnd);
+
+  rowsEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-zoom-product]");
+    if (!btn) return;
+    const p = PRODUCTS.find((x) => String(x.id) === btn.dataset.zoomProduct);
+    if (p) openZoom(p);
+  });
+
   renderRows();
 })();

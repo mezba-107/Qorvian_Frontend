@@ -1239,6 +1239,22 @@ async function saveOfferTimer(timer) {
 }
 
 /* ===================================================
+   TOP TICKER BAR (the scrolling strip above the header)
+=================================================== */
+let TICKER = null;
+async function loadTicker() {
+  TICKER = await apiPublic("/ticker");
+  return TICKER;
+}
+async function saveTicker(cfg) {
+  TICKER = await apiAdmin("/ticker", {
+    method: "PUT",
+    body: { active: cfg.active, items: cfg.items, speed: cfg.speed },
+  });
+  return TICKER;
+}
+
+/* ===================================================
    VISIT COUNTER (real, server-side)
 =================================================== */
 const SS_VISITED_THIS_SESSION = "kivix_visited_session";

@@ -232,10 +232,19 @@ function initCarousel() {
     return 4;
   }
 
+  // Real slides followed by copies of the first few, so the track can scroll
+  // "past" the end and snap back unseen. Two spare copies let a finger swipe
+  // go a card further than autoplay ever does without showing an empty gap.
+  function buildItems() {
+    const extra = Math.ceil(perView()) + 2;
+    return [
+      ...slides,
+      ...Array.from({ length: extra }, (_, i) => slides[i % slides.length]),
+    ];
+  }
+
   let index = 0;
-  let items = canLoop
-    ? [...slides, ...slides.slice(0, Math.ceil(perView()))]
-    : [...slides];
+  let items = canLoop ? buildItems() : [...slides];
   track.innerHTML = items.map(promoCardHTML).join("");
 
   if (!canLoop) {
@@ -275,15 +284,25 @@ function initCarousel() {
     );
   }
 
+  // Once the track has slid onto the copied cards, jump back to the same
+  // spot among the real ones (instantly, so nobody sees it).
+  let settleT;
+  function settle() {
+    clearTimeout(settleT);
+    if (index >= slides.length) {
+      index -= slides.length;
+      goTo(index, true);
+    }
+  }
+  function scheduleSettle() {
+    clearTimeout(settleT);
+    settleT = setTimeout(settle, 520);
+  }
+
   function next() {
     index++;
     goTo(index);
-    if (index >= slides.length) {
-      setTimeout(() => {
-        index = 0;
-        goTo(index, true);
-      }, 520);
-    }
+    scheduleSettle();
   }
   function prev() {
     if (index <= 0) {
@@ -331,11 +350,101 @@ function initCarousel() {
     }),
   );
 
+  /* ---- drag / swipe: hold with a finger (or the mouse) and slide ---- */
+  const viewport = root.querySelector(".carousel-viewport");
+  let dragId = null;
+  let startX = 0;
+  let startY = 0;
+  let startT = 0;
+  let dx = 0;
+  let dragging = false;
+  let justDragged = false;
+
+  viewport.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    dragId = e.pointerId;
+    startX = e.clientX;
+    startY = e.clientY;
+    startT = performance.now();
+    dx = 0;
+    dragging = false;
+  });
+
+  viewport.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== dragId) return;
+    const mx = e.clientX - startX;
+    const my = e.clientY - startY;
+    if (!dragging) {
+      // wait until it's clearly a sideways drag (so taps, buttons and
+      // up/down page scrolling keep working normally)
+      if (Math.abs(mx) < 8 || Math.abs(mx) < Math.abs(my)) return;
+      dragging = true;
+      pause();
+      clearTimeout(settleT);
+      settle();
+      // at the very start there is no card to the left yet — hop to the
+      // identical copy at the end so dragging right reveals the last one
+      if (index === 0) {
+        index = slides.length;
+        goTo(index, true);
+      }
+      try {
+        viewport.setPointerCapture(e.pointerId);
+      } catch (_) {}
+      viewport.classList.add("is-dragging");
+      startX = e.clientX; // measure from here so the card doesn't jump
+      return;
+    }
+    dx = e.clientX - startX;
+    track.style.transition = "none";
+    track.style.transform = `translateX(${-index * cardWidth() + dx}px)`;
+  });
+
+  function endDrag(e) {
+    if (e.pointerId !== dragId) return;
+    dragId = null;
+    if (!dragging) return;
+    dragging = false;
+    viewport.classList.remove("is-dragging");
+    justDragged = true; // swallow the click that follows a drag
+    setTimeout(() => (justDragged = false), 0);
+
+    const w = cardWidth();
+    const quick = performance.now() - startT < 280;
+    const far = Math.abs(dx) > w * 0.2 || (quick && Math.abs(dx) > 30);
+    if (far && dx < 0) {
+      next();
+    } else if (far && dx > 0) {
+      index--;
+      goTo(index);
+      scheduleSettle();
+    } else {
+      goTo(index);
+      scheduleSettle();
+    }
+    dx = 0;
+    resume();
+  }
+  viewport.addEventListener("pointerup", endDrag);
+  viewport.addEventListener("pointercancel", endDrag);
+  viewport.addEventListener(
+    "click",
+    (e) => {
+      if (justDragged) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+    true,
+  );
+  viewport.addEventListener("dragstart", (e) => e.preventDefault());
+
   let resizeT;
   window.addEventListener("resize", () => {
     clearTimeout(resizeT);
     resizeT = setTimeout(() => {
-      items = [...slides, ...slides.slice(0, Math.ceil(perView()))];
+      settle();
+      items = buildItems();
       track.innerHTML = items.map(promoCardHTML).join("");
       goTo(index, true);
     }, 150);
@@ -525,7 +634,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   renderGrid(
     "[data-grid]",
-    shuffleArray(PRODUCTS.filter((p) => !isProductOutOfStock(p))).slice(0, 6),
+    shuffleArray(PRODUCTS.filter((p) => !isProductOutOfStock(p))).slice(0, 8),
   );
   initHeroSlideshow();
   initCarousel();
