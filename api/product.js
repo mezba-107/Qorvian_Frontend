@@ -1,5 +1,5 @@
 // Server-side SEO for product pages.
-// /Products/Product details.html?id=XYZ is rewritten here (see vercel.json). We fetch the product,
+// /product?id=XYZ is rewritten here (see vercel.json); the old /Products/Product details.html?id=XYZ links 308-redirect to it. We fetch the product,
 // put its real title / description / canonical / Open Graph / JSON-LD into the HTML <head>, and
 // return the normal page. Google, Facebook, WhatsApp and Messenger read these tags WITHOUT running
 // JavaScript, so shared product links now show the right photo, name and price.
@@ -27,7 +27,7 @@ function buildSeo(product) {
   const raw = String(product.description || "").replace(/\s+/g, " ").trim();
   const desc = `Buy ${name} in Bangladesh for ৳${product.price}. ${raw || "Cash on delivery all over Bangladesh."}`.slice(0, 155);
   const id = String(product.id || product._id);
-  const url = `${SITE}/Products/Product%20details.html?id=${encodeURIComponent(id)}`;
+  const url = `${SITE}/product?id=${encodeURIComponent(id)}`;
   const gallery = [product.image, ...(Array.isArray(product.gallery) ? product.gallery : [])]
     .filter((u) => typeof u === "string" && /^https:\/\//.test(u))
     .slice(0, 6);

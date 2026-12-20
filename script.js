@@ -32,7 +32,7 @@ function productCardHTML(p) {
           <span class="rating-value">New</span>
         </div>`;
   return `
-    <a class="product-card${outOfStock ? " out-of-stock" : ""}" href="/Products/Product%20details.html?id=${p.id}" data-id="${p.id}">
+    <a class="product-card${outOfStock ? " out-of-stock" : ""}" href="/product?id=${p.id}" data-id="${p.id}">
       ${badge}
       ${outOfStock ? `<span class="stock-badge">Stock Out</span>` : ""}
       <button type="button" class="wishlist-btn${isInWishlist(p.id) ? " active" : ""}" data-wishlist-toggle="${p.id}" aria-label="Save ${escapeHTML(p.name)}">
@@ -69,7 +69,7 @@ function promoCardHTML(p) {
     ? `<span class="old-price">${formatBDT(p.oldPrice)}</span>`
     : "";
   return `
-    <a class="promo-card" href="/Products/Product%20details.html?id=${p.id}">
+    <a class="promo-card" href="/product?id=${p.id}">
       ${badge}
       <div class="thumb">
         ${productCardThumbHTML(p, "0 0 260 160")}

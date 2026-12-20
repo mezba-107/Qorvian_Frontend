@@ -28,7 +28,7 @@ module.exports = async (req, res) => {
   for (const p of products) {
     const id = p.id || p._id;
     if (!id) continue;
-    const loc = `${SITE}/Products/Product%20details.html?id=${encodeURIComponent(id)}`;
+    const loc = `${SITE}/product?id=${encodeURIComponent(id)}`;
     const last = p.updatedAt ? `<lastmod>${new Date(p.updatedAt).toISOString()}</lastmod>` : "";
     const img = typeof p.image === "string" && /^https:\/\//.test(p.image)
       ? `<image:image><image:loc>${escXml(p.image)}</image:loc><image:title>${escXml(p.name || "")}</image:title></image:image>`

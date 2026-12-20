@@ -22,7 +22,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
     ["/privacy.html", "yearly", "0.3"],
     ["/terms.html", "yearly", "0.3"],
     ...products.map((p) => [
-      `/Products/Product%20details.html?id=${p.id || p._id}`,
+      `/product?id=${p.id || p._id}`,
       "weekly",
       "0.8",
     ]),

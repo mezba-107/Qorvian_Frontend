@@ -33,7 +33,7 @@ function productCardHTML(p) {
           <span class="rating-value">New</span>
         </div>`;
   return `
-    <a class="product-card${outOfStock ? " out-of-stock" : ""}" href="/Products/Product%20details.html?id=${p.id}" data-id="${p.id}">
+    <a class="product-card${outOfStock ? " out-of-stock" : ""}" href="/product?id=${p.id}" data-id="${p.id}">
       ${badge}
       ${outOfStock ? `<span class="stock-badge">Stock Out</span>` : ""}
       <button type="button" class="wishlist-btn${isInWishlist(p.id) ? " active" : ""}" data-wishlist-toggle="${p.id}" aria-label="Save ${escapeHTML(p.name)}">
@@ -625,7 +625,7 @@ function renderReviewsSection(productId) {
   function applySeo() {
     const cfg = window.QV_CONFIG || {};
     const base = String(cfg.siteUrl || location.origin).replace(/\/$/, "");
-    const url = `${base}/Products/Product%20details.html?id=${encodeURIComponent(product.id)}`;
+    const url = `${base}/product?id=${encodeURIComponent(product.id)}`;
     const rawDesc = String(product.description || "").replace(/\s+/g, " ").trim();
     const desc =
       `Buy ${product.name} in Bangladesh for ৳${product.price}. ${rawDesc || "Cash on delivery all over Bangladesh."}`.slice(0, 155);

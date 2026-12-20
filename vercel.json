@@ -61,28 +61,42 @@
   },
   "rewrites": [
     {
-      "source": "/sitemap.xml",
+      "source": "/product",
+      "destination": "/api/product"
+    },
+    {
+      "source": "/sitemap-live.xml",
       "destination": "/api/sitemap"
     },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    }
+  ],
+  "redirects": [
     {
       "source": "/Products/Product details.html",
       "has": [
         {
           "type": "query",
-          "key": "id"
+          "key": "id",
+          "value": "(?<id>[a-f0-9]{24})"
         }
       ],
-      "destination": "/api/product"
+      "destination": "/product?id=:id",
+      "permanent": true
     },
     {
       "source": "/Products/Product%20details.html",
       "has": [
         {
           "type": "query",
-          "key": "id"
+          "key": "id",
+          "value": "(?<id>[a-f0-9]{24})"
         }
       ],
-      "destination": "/api/product"
+      "destination": "/product?id=:id",
+      "permanent": true
     }
   ]
 }

@@ -6,4 +6,4 @@ Disallow: /Checkout/
 Disallow: /verify-email.html
 Disallow: /api/
 
-Sitemap: https://qorviantech.vercel.app/sitemap.xml
+Sitemap: https://qorviantech.vercel.app/sitemap-live.xml

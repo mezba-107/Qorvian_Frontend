@@ -90,7 +90,7 @@ function renderSearchResults(query) {
       const price =
         typeof formatBDT === "function" ? formatBDT(p.price) : p.price;
       return `
-      <a class="search-result-item" href="/Products/Product%20details.html?id=${p.id}">
+      <a class="search-result-item" href="/product?id=${p.id}">
         <span class="search-result-thumb">${thumb}</span>
         <span class="search-result-info">
           <span class="search-result-name">${escapeHTML(p.name)}</span>
