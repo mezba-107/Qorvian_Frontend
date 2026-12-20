@@ -626,12 +626,9 @@ function renderReviewsSection(productId) {
     const cfg = window.QV_CONFIG || {};
     const base = String(cfg.siteUrl || location.origin).replace(/\/$/, "");
     const url = `${base}/Products/Product%20details.html?id=${encodeURIComponent(product.id)}`;
-    const desc = String(
-      product.description ||
-        `${product.name} — order with cash on delivery all over Bangladesh.`,
-    )
-      .replace(/\s+/g, " ")
-      .slice(0, 155);
+    const rawDesc = String(product.description || "").replace(/\s+/g, " ").trim();
+    const desc =
+      `Buy ${product.name} in Bangladesh for ৳${product.price}. ${rawDesc || "Cash on delivery all over Bangladesh."}`.slice(0, 155);
     const img = /^https:\/\//.test(product.image || "")
       ? product.image
       : `${base}/assets/og-image.png`;
@@ -681,7 +678,7 @@ function renderReviewsSection(productId) {
   }
 
   function mount() {
-    document.title = `${product.name} — Qorvian`;
+    document.title = `${product.name} Price in Bangladesh | Qorvian`;
     applySeo();
     document.querySelector("[data-crumb-name]").textContent = product.name;
 

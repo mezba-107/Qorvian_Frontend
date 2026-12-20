@@ -3,5 +3,7 @@ Allow: /
 Disallow: /admin/
 Disallow: /Account/
 Disallow: /Checkout/
+Disallow: /verify-email.html
+Disallow: /api/
 
 Sitemap: https://qorviantech.vercel.app/sitemap.xml

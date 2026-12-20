@@ -1,0 +1,38 @@
+QORVIAN - WHAT YOU MUST DO (code is already done)
+=================================================
+
+A. VERCEL (frontend)
+ 1. Push this folder to GitHub -> Vercel redeploys.
+ 2. Open  https://qorviantech.vercel.app/sitemap.xml  -> must show all products.
+    If it shows 404, the rewrite did not load: check Vercel > Project > Settings > Functions.
+ 3. Open any product, then View Source (Ctrl+U). The <title> and og:image must already
+    contain the product name/photo (not "Gadget Details"). That proves server-side SEO works.
+ 4. Optional env vars (Vercel > Settings > Environment Variables):
+      QV_SITE_URL = https://your-real-domain.com     (only after you buy a domain)
+      QV_API      = https://qorvian-backend.onrender.com/api
+
+B. GOOGLE
+ 1. search.google.com/search-console -> Add property -> submit  sitemap.xml
+ 2. Request indexing for: home, /Products/products.html, about.html
+ 3. Create a GA4 property, put the G-XXXX id in site-config.js (gaId), redeploy.
+ 4. Create a Google Business Profile (Agrabad, Chattogram) - big for local search.
+ 5. Test one product at https://search.google.com/test/rich-results
+
+C. RENDER (backend) - environment variables
+ - CORS_ORIGIN = https://qorviantech.vercel.app      (remove any localhost entry)
+ - NODE_ENV = production
+ - JWT_SECRET = 32+ random characters, NOVA_API_KEY = 32+ random characters
+ - Rotate (change) MongoDB password, Cloudinary secret and admin password if they were ever
+   shared in a zip/chat/Git. Never upload backend/.env.
+ - Atlas > Network Access: remove 0.0.0.0/0 if you can (Render free has no fixed IP, so
+   if you must keep it, make sure the DB user has readWrite on "qorvian" only).
+ - Turn ON 2-step login for every admin (Admin panel > your name > Two-step login).
+ - Free Render sleeps -> first visit is slow (hurts SEO + sales). Add a free UptimeRobot
+   monitor that hits  https://qorvian-backend.onrender.com/api/health  every 5 minutes.
+
+D. LATER
+ - Buy a custom domain (.com / .com.bd). Then run: node set-domain.js https://yourdomain.com
+   and set cookie login (README, section A) so login tokens leave localStorage.
+ - Add real, original product descriptions (not copy-pasted from suppliers) for each product.
+ - Get Google reviews + Facebook page link backs (the backlinks that matter most).
+ - Check Search Console weekly: Pages (indexing errors) and Performance (queries).
