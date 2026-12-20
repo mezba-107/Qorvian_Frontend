@@ -621,14 +621,26 @@ function renderReviewsSection(productId) {
       </div>`;
   }
 
+  // Same title/description rules as api/product.js (long names are shortened for Google).
+  window.qvSeoText = function (p) {
+    const name = String(p.name || "Gadget").replace(/\s+/g, " ").trim();
+    let short = name.split(/\s+[–—|]\s+|\s+-\s+|\s*[(\[]|:\s/)[0].trim();
+    if (short.length < 12) short = name;
+    if (short.length > 55) short = short.slice(0, 55).replace(/\s+\S*$/, "");
+    let title = `${short} Price in Bangladesh | Qorvian`;
+    if (title.length > 65) title = `${short} | Qorvian`;
+    const raw = String(p.description || "").replace(/\s+/g, " ").trim();
+    let desc = `Buy ${short} in Bangladesh for ৳${p.price}. ${raw || "Cash on delivery all over Bangladesh."}`;
+    if (desc.length > 155) desc = desc.slice(0, 152).replace(/\s+\S*$/, "") + "…";
+    return { title, desc };
+  };
+
   // Per-product search/social tags + schema.org Product data (search engines run JS).
   function applySeo() {
     const cfg = window.QV_CONFIG || {};
     const base = String(cfg.siteUrl || location.origin).replace(/\/$/, "");
     const url = `${base}/product?id=${encodeURIComponent(product.id)}`;
-    const rawDesc = String(product.description || "").replace(/\s+/g, " ").trim();
-    const desc =
-      `Buy ${product.name} in Bangladesh for ৳${product.price}. ${rawDesc || "Cash on delivery all over Bangladesh."}`.slice(0, 155);
+    const desc = window.qvSeoText(product).desc;
     const img = /^https:\/\//.test(product.image || "")
       ? product.image
       : `${base}/assets/og-image.png`;
@@ -678,7 +690,7 @@ function renderReviewsSection(productId) {
   }
 
   function mount() {
-    document.title = `${product.name} Price in Bangladesh | Qorvian`;
+    document.title = window.qvSeoText ? window.qvSeoText(product).title : `${product.name} | Qorvian`;
     applySeo();
     document.querySelector("[data-crumb-name]").textContent = product.name;
 

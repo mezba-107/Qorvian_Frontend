@@ -21,11 +21,22 @@ function loadTemplate() {
 
 const swap = (html, re, tag) => (re.test(html) ? html.replace(re, tag) : html);
 
-function buildSeo(product) {
+// Product names are often very long; Google shows ~60 chars of a title and ~155 of a description.
+function seoText(product) {
   const name = String(product.name || "Gadget").replace(/\s+/g, " ").trim();
-  const title = `${name} Price in Bangladesh | Qorvian`;
+  let short = name.split(/\s+[–—|]\s+|\s+-\s+|\s*[(\[]|:\s/)[0].trim();
+  if (short.length < 12) short = name;
+  if (short.length > 55) short = short.slice(0, 55).replace(/\s+\S*$/, "");
+  let title = `${short} Price in Bangladesh | Qorvian`;
+  if (title.length > 65) title = `${short} | Qorvian`;
   const raw = String(product.description || "").replace(/\s+/g, " ").trim();
-  const desc = `Buy ${name} in Bangladesh for ৳${product.price}. ${raw || "Cash on delivery all over Bangladesh."}`.slice(0, 155);
+  let desc = `Buy ${short} in Bangladesh for ৳${product.price}. ${raw || "Cash on delivery all over Bangladesh."}`;
+  if (desc.length > 155) desc = desc.slice(0, 152).replace(/\s+\S*$/, "") + "…";
+  return { name, title, desc, raw };
+}
+
+function buildSeo(product) {
+  const { name, title, desc, raw } = seoText(product);
   const id = String(product.id || product._id);
   const url = `${SITE}/product?id=${encodeURIComponent(id)}`;
   const gallery = [product.image, ...(Array.isArray(product.gallery) ? product.gallery : [])]
@@ -40,7 +51,7 @@ function buildSeo(product) {
     name,
     sku: id,
     image: gallery.length ? gallery : [image],
-    description: desc,
+    description: (raw || desc).slice(0, 500),
     brand: product.brand ? { "@type": "Brand", name: product.brand } : undefined,
     offers: {
       "@type": "Offer",
