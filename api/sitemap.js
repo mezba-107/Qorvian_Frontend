@@ -12,15 +12,17 @@ const STATIC = [
 
 module.exports = async (req, res) => {
   const products = [];
+  let apiOk = true;
   try {
     for (let page = 1; page <= 20; page++) {
-      const data = await getJson(`/products?limit=100&page=${page}`, 8000);
+      const data = await getJson(`/products?limit=100&page=${page}`, 12000);
       const list = Array.isArray(data) ? data : data.products || [];
       products.push(...list);
       if (Array.isArray(data) || page >= (data.pages || 1)) break;
     }
   } catch (e) {
-    // API unreachable: still return the static pages rather than an error.
+    // API unreachable (e.g. Render waking up): still return the static pages, but do NOT cache this degraded answer.
+    apiOk = false;
   }
   const urls = STATIC.map(
     ([p, f, pr]) => `  <url><loc>${escXml(SITE + p)}</loc><changefreq>${f}</changefreq><priority>${pr}</priority></url>`,
@@ -42,6 +44,6 @@ module.exports = async (req, res) => {
     `\n</urlset>\n`;
   res.statusCode = 200;
   res.setHeader("Content-Type", "application/xml; charset=utf-8");
-  res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
+  res.setHeader("Cache-Control", apiOk ? "public, s-maxage=3600, stale-while-revalidate=86400" : "no-store");
   res.end(xml);
 };
