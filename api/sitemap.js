@@ -24,6 +24,14 @@ module.exports = async (req, res) => {
     // API unreachable (e.g. Render waking up): still return the static pages, but do NOT cache this degraded answer.
     apiOk = false;
   }
+  if (!apiOk) {
+    // Backend asleep/unreachable: answer 503 (not a thin 200) so Google retries later
+    // and keeps the product URLs it already knows instead of "forgetting" them.
+    res.statusCode = 503;
+    res.setHeader("Retry-After", "600");
+    res.setHeader("Cache-Control", "no-store");
+    return res.end("Sitemap temporarily unavailable");
+  }
   const urls = STATIC.map(
     ([p, f, pr]) => `  <url><loc>${escXml(SITE + p)}</loc><changefreq>${f}</changefreq><priority>${pr}</priority></url>`,
   );
@@ -44,6 +52,6 @@ module.exports = async (req, res) => {
     `\n</urlset>\n`;
   res.statusCode = 200;
   res.setHeader("Content-Type", "application/xml; charset=utf-8");
-  res.setHeader("Cache-Control", apiOk ? "public, s-maxage=3600, stale-while-revalidate=86400" : "no-store");
+  res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
   res.end(xml);
 };
