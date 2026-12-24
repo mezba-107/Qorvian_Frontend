@@ -1,44 +1,29 @@
 /* ===================================================
    QORVIAN — OFFER POPUP
-   Shows the admin's active offer banner(s) (managed at
-   /admin/offers.html). To avoid annoying repeat visitors it
-   shows on the 1st load, skips the next 3 loads, then shows
-   again (1, 5, 9...). A NEW/changed offer shows right away.
-   Add ?offer=1 to the URL to force it (handy for testing). If
-   there is more than one active banner, small arrows/dots
-   let the visitor flip through them.
+   Home page only. Shows on the 1st load, then again on
+   every 4th refresh after that (load 1, 5, 9...).
+   "View Offers" reopens it any time.
    Requires: data.js (OFFER_BANNERS)
 =================================================== */
+const OFFER_POPUP_EVERY = 4;
+const OFFER_POPUP_KEY = "qv-offer-popup-loads";
 
-/* Show the popup on the 1st load, then stay quiet for the next
-   OFFER_POPUP_SKIP loads, then show again on the following one
-   (with SKIP = 3: shows on load 1, 5, 9, 13 ...). */
-const OFFER_POPUP_SKIP = 3;
-const OFFER_POPUP_KEY = "qv-offer-popup-count";
-
-function offerPopupSignature(banners) {
-  return banners
-    .map((b) => `${b.id || ""}|${b.image}|${b.link || ""}`)
-    .join(";");
+if (!document.querySelector('link[href="/offer-popup.css"]')) {
+  const css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = "/offer-popup.css";
+  document.head.appendChild(css);
 }
 
 /* counts this page load and says whether the popup is due now */
-function offerPopupDue(banners) {
-  const sig = offerPopupSignature(banners);
-  let count = 0;
+function offerPopupDue() {
   try {
-    const saved = JSON.parse(localStorage.getItem(OFFER_POPUP_KEY) || "null");
-    // a new/changed offer starts the cycle again (shows right away)
-    if (saved && saved.sig === sig) count = saved.n || 0;
-    localStorage.setItem(
-      OFFER_POPUP_KEY,
-      JSON.stringify({ sig, n: (count + 1) % (OFFER_POPUP_SKIP + 1) }),
-    );
+    const count = Number(localStorage.getItem(OFFER_POPUP_KEY)) || 0;
+    localStorage.setItem(OFFER_POPUP_KEY, (count + 1) % OFFER_POPUP_EVERY);
+    return count === 0;
   } catch (e) {
     return true;
   }
-  if (new URLSearchParams(location.search).get("offer") === "1") return true;
-  return count === 0;
 }
 
 function buildOfferPopup(banners) {
@@ -125,6 +110,10 @@ function buildOfferPopup(banners) {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
+  // the "View Offers" button exists only on the home page
+  const trigger = document.querySelector(".offer-trigger");
+  if (!trigger) return;
+
   await KIVIX_READY;
   try {
     await loadOfferBanners();
@@ -134,7 +123,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const active = OFFER_BANNERS.filter((b) => b.active !== false && b.image);
   if (!active.length) return;
 
-  if (!offerPopupDue(active)) return;
+  trigger.hidden = false;
+  trigger.onclick = () => buildOfferPopup(active);
 
-  setTimeout(() => buildOfferPopup(active), 500);
+  if (offerPopupDue()) setTimeout(() => buildOfferPopup(active), 500);
 });

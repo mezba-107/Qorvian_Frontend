@@ -7,62 +7,6 @@
 =================================================== */
 
 /* ---------- product card markup ---------- */
-function starRowSVG(count = 5) {
-  let out = "";
-  for (let i = 0; i < count; i++) {
-    out += `<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.2l7.1-.6L12 2z"/></svg>`;
-  }
-  return out;
-}
-
-function productCardHTML(p) {
-  const outOfStock = isProductOutOfStock(p);
-  const badge = discountBadgeHTML(p.discount);
-  const old = p.oldPrice
-    ? `<span class="old-price">${formatBDT(p.oldPrice)}</span>`
-    : "";
-  const { avg, count } = getProductRatingStats(p.id);
-  const ratingRowHTML = count
-    ? `<div class="rating-row">
-          <div class="stars">${starRowSVG(5)}</div>
-          <span class="rating-value">${avg.toFixed(1)} (${count})</span>
-        </div>`
-    : `<div class="rating-row">
-          <div class="stars no-rating">${starRowSVG(5)}</div>
-          <span class="rating-value">New</span>
-        </div>`;
-  return `
-    <a class="product-card${outOfStock ? " out-of-stock" : ""}" href="/product?id=${p.id}" data-id="${p.id}">
-      ${badge}
-      ${outOfStock ? `<span class="stock-badge">Stock Out</span>` : ""}
-      <button type="button" class="wishlist-btn${isInWishlist(p.id) ? " active" : ""}" data-wishlist-toggle="${p.id}" aria-label="Save ${escapeHTML(p.name)}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
-      </button>
-      <div class="thumb">
-        ${productCardThumbHTML(p, "0 0 300 180")}
-      </div>
-      <div class="card-body">
-        <span class="brand-tag">${escapeHTML(p.brand || p.category || "")}</span>
-        <h3>${escapeHTML(p.name)}</h3>
-        ${ratingRowHTML}
-        <div class="price-row">
-          <span class="price">${formatBDT(p.price)}</span>
-          ${old}
-        </div>
-        <div class="card-actions">
-          <button type="button" class="add-to-cart-btn" data-quick-add="${p.id}" aria-label="Add ${escapeHTML(p.name)} to cart"${outOfStock ? " disabled" : ""}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/><path d="M2 3h2l2.6 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 7H6"/></svg>
-            ${outOfStock ? "Out of Stock" : "Add to Cart"}
-          </button>
-          <button type="button" class="buy-now-btn" data-buy-now-card="${p.id}" aria-label="Buy ${escapeHTML(p.name)} now"${outOfStock ? " disabled" : ""}>
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6Z"/></svg>
-            Buy Now
-          </button>
-        </div>
-      </div>
-    </a>`;
-}
-
 function promoCardHTML(p) {
   const badge = discountBadgeHTML(p.discount);
   const old = p.oldPrice
@@ -451,158 +395,51 @@ function initCarousel() {
   });
 }
 
-/* ---------- hero slideshow ---------- */
-function initHeroSlideshow() {
-  const mount = document.getElementById("hero-gadget");
+/* ---------- category tiles + bucket teaser (home page) ---------- */
+function cutoutURL(p, width) {
+  return cldThumb(p.cutout, width).replace("/upload/", "/upload/e_trim/");
+}
+
+function renderCategoryTiles() {
+  const section = document.querySelector("[data-category-section]");
+  const grid = document.querySelector("[data-category-grid]");
+  if (!section || !grid) return;
+
+  const byCategory = new Map();
+  PRODUCTS.forEach((p) => {
+    (p.categories || []).forEach((name) => {
+      if (!byCategory.has(name)) byCategory.set(name, []);
+      byCategory.get(name).push(p);
+    });
+  });
+
+  const shown = new Set();
+  const tiles = [...byCategory]
+    .sort((a, b) => b[1].length - a[1].length)
+    .map(([name, items]) => {
+      const pick =
+        items.find((p) => p.cutout && !shown.has(p.id)) || items.find((p) => p.cutout);
+      if (pick) shown.add(pick.id);
+      return `
+        <a class="category-tile" href="/Products/products.html?category=${encodeURIComponent(name)}">
+          <span class="category-name">${escapeHTML(name)}</span>
+          <span class="category-count">${items.length} ${items.length === 1 ? "gadget" : "gadgets"}</span>
+          ${pick ? `<img src="${escapeHTML(cutoutURL(pick, 480))}" alt="" loading="lazy" decoding="async" />` : ""}
+        </a>`;
+    });
+
+  if (!tiles.length) return;
+  grid.innerHTML = tiles.join("");
+  section.hidden = false;
+}
+
+function renderBucketTeaser() {
+  const mount = document.querySelector("[data-bucket-items]");
   if (!mount) return;
-
-  // If the admin has uploaded custom hero images (Homepage page in
-  // /admin), show those. Otherwise fall back to the built-in
-  // placeholder tone slides so the hero never looks empty.
-  const uploaded =
-    typeof HERO_SLIDES !== "undefined" && HERO_SLIDES.length
-      ? HERO_SLIDES
-      : null;
-
-  const slideCount = uploaded ? uploaded.length : 6;
-  const tones = [
-    "#ff523b", // red
-    "#1a1a1a", // black
-    "#e7e7e2", // white
-    "#1b2a4a", // navy
-    "#3b4a2f", // olive
-    "#6e1423", // burgundy
-  ];
-
-  const arrowSvg = (path) =>
-    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
-
-  mount.innerHTML = `
-    <div class="hero-slideshow-stage${uploaded ? " has-photo" : ""}">
-      ${(uploaded || tones)
-        .map((item, i) => {
-          const inner = uploaded
-            ? `<div class="hero-photo-backdrop" style="--pc-img:url('${escapeHTML(item.image)}');--mob-img:url('${escapeHTML(item.mobileImage || item.image)}')"></div><picture>${item.mobileImage ? `<source media="(max-width: 720px)" srcset="${escapeHTML(item.mobileImage)}" />` : ""}<img src="${escapeHTML(item.image)}" alt="QORVIAN hero" class="hero-photo" draggable="false" /></picture>`
-            : gadgetSVG(item, "0 0 320 200", i);
-          const bg = uploaded ? "" : ` style="background:${item}14"`;
-          return `<div class="hero-slide${i === 0 ? " is-active" : ""}"${bg}>${inner}</div>`;
-        })
-        .join("")}
-      ${
-        slideCount > 1
-          ? `<button type="button" class="hero-slide-nav prev" aria-label="Previous slide">${arrowSvg("M15 18l-6-6 6-6")}</button>
-             <button type="button" class="hero-slide-nav next" aria-label="Next slide">${arrowSvg("M9 18l6-6-6-6")}</button>`
-          : ""
-      }
-    </div>
-    <div class="hero-slideshow-dots">
-      ${Array.from({ length: slideCount })
-        .map((_, i) => `<span${i === 0 ? ' class="is-active"' : ""}></span>`)
-        .join("")}
-    </div>`;
-
-  const slides = mount.querySelectorAll(".hero-slide");
-  const dots = mount.querySelectorAll(".hero-slideshow-dots span");
-  const stage = mount.querySelector(".hero-slideshow-stage");
-  if (slides.length < 2) return;
-
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-
-  let active = 0;
-  let timer = null;
-
-  function show(index) {
-    slides[active].classList.remove("is-active");
-    dots[active].classList.remove("is-active");
-    active = (index + slides.length) % slides.length;
-    slides[active].classList.add("is-active");
-    dots[active].classList.add("is-active");
-  }
-
-  function next() {
-    show(active + 1);
-  }
-  function prev() {
-    show(active - 1);
-  }
-
-  function startAuto() {
-    if (reduceMotion) return;
-    clearInterval(timer);
-    timer = setInterval(next, 4200);
-  }
-  function stopAuto() {
-    clearInterval(timer);
-  }
-  // manual navigation restarts the autoplay timer so it never fights the user
-  function goTo(index) {
-    show(index);
-    startAuto();
-  }
-
-  mount.querySelector(".hero-slide-nav.next")?.addEventListener("click", () => {
-    next();
-    startAuto();
-  });
-  mount.querySelector(".hero-slide-nav.prev")?.addEventListener("click", () => {
-    prev();
-    startAuto();
-  });
-  dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
-
-  // swipe support (touch + mouse drag) on the stage
-  let dragStartX = null;
-  const onDragStart = (x) => {
-    dragStartX = x;
-    stopAuto();
-  };
-  const onDragEnd = (x) => {
-    if (dragStartX === null) return;
-    const delta = x - dragStartX;
-    dragStartX = null;
-    if (Math.abs(delta) > 40) {
-      delta < 0 ? next() : prev();
-    }
-    startAuto();
-  };
-  stage.addEventListener(
-    "touchstart",
-    (e) => onDragStart(e.touches[0].clientX),
-    {
-      passive: true,
-    },
-  );
-  stage.addEventListener("touchend", (e) =>
-    onDragEnd(e.changedTouches[0].clientX),
-  );
-
-  // Mouse drag: listen for mouseup on the whole document, not just the
-  // stage. The photo can otherwise trigger the browser's native
-  // "drag the image" behaviour, which hijacks the mouseup event so it
-  // never reaches the stage — leaving stopAuto() called with no matching
-  // startAuto(), permanently freezing the slideshow. Tracking mouseup on
-  // document (and always cleaning up) guarantees autoplay always resumes.
-  stage.addEventListener("dragstart", (e) => e.preventDefault());
-  stage.addEventListener("mousedown", (e) => {
-    e.preventDefault();
-    onDragStart(e.clientX);
-    const onMouseUp = (ev) => {
-      onDragEnd(ev.clientX);
-      document.removeEventListener("mouseup", onMouseUp);
-    };
-    document.addEventListener("mouseup", onMouseUp);
-  });
-
-  // Note: autoplay is intentionally NOT paused on hover here. The hero
-  // fills almost the whole first screen, so the cursor rests over it
-  // constantly during normal browsing — pausing on hover made the
-  // slideshow look like it only ever advanced once, then froze. It
-  // still pauses correctly while the user is actively dragging/
-  // swiping (see mousedown/touchstart above).
-
-  startAuto();
+  mount.innerHTML = PRODUCTS.filter((p) => p.cutout && !isProductOutOfStock(p))
+    .slice(0, 3)
+    .map((p) => `<img src="${escapeHTML(cutoutURL(p, 320))}" alt="" loading="lazy" />`)
+    .join("");
 }
 
 /* ---------- mobile nav toggle ---------- */
@@ -623,20 +460,15 @@ function initNavToggle() {
 
 /* ---------- home page bootstrap ---------- */
 document.addEventListener("DOMContentLoaded", async () => {
-  await KIVIX_READY;
-  try {
-    await loadHeroSlides();
-  } catch (e) {
-    /* fall back to the default illustrated slides below */
-  }
-
   initNavToggle();
-
+  await KIVIX_READY;
   renderGrid(
     "[data-grid]",
     shuffleArray(PRODUCTS.filter((p) => !isProductOutOfStock(p))).slice(0, 8),
   );
-  initHeroSlideshow();
+  renderCategoryTiles();
+  renderBucketTeaser();
+
   initCarousel();
   await renderReviews();
 });

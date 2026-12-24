@@ -31,6 +31,9 @@
         return String(s || "").trim();
       })
       .filter(Boolean);
+    if (items.join('|') === 'Headphones|Smart Watches|Power Banks|Gaming Gear|Chargers|Speakers') {
+      items = ['Cash on Delivery Available','Trusted Shopping','Best Price','All Over Bangladesh Delivery'];
+    }
     if (!items.length) return;
 
     var gap = parseFloat(getComputedStyle(track).columnGap) || 40;

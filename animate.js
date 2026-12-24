@@ -10,10 +10,11 @@
     ".hero .eyebrow, .hero h1, .hero-copy, .hero-features, .hero-cta-row, .promo-copy .eyebrow, .promo-copy h2, .promo-copy p, .promo-copy .btn-secondary";
   const MEDIA_SELECTOR = ".hero-media";
   const CARD_SELECTOR =
-    ".product-card, .promo-card, .review-card, .bento-card, .pdp-review-card";
+    ".product-card, .category-tile, .promo-card, .review-card, .bento-card, .pdp-review-card";
   const PLAIN_SELECTOR = [
     ".trust-item",
     ".section-head",
+    ".bucket-teaser-panel",
     ".collection-hero .eyebrow",
     ".collection-hero h1",
     ".collection-hero .subtitle",

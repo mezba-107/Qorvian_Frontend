@@ -5,6 +5,7 @@ const { SITE, getJson, escXml } = require("./_shared");
 const STATIC = [
   ["/", "daily", "1.0"],
   ["/Products/products.html", "daily", "0.9"],
+  ["/Bucket/bucket.html", "weekly", "0.7"],
   ["/about.html", "yearly", "0.5"],
   ["/privacy.html", "yearly", "0.3"],
   ["/terms.html", "yearly", "0.3"],

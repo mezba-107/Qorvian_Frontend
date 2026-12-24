@@ -1,0 +1,55 @@
+/* ===== order receipt + printer ===== */
+.rc{position:fixed;inset:0;z-index:2147483400;overflow-y:auto;display:flex;padding:24px 16px 0;background:#101013;background-image:radial-gradient(circle at 50% 0,#33333b,#101013 60%);font-family:var(--font-body,inherit)}
+.rc-box{width:min(420px,100%);margin:auto}
+
+/* printer */
+.rc-printer{position:relative;z-index:2;padding:16px 20px 14px;border-radius:26px 26px 16px 16px;background:linear-gradient(#4a4a52,#2a2a30 45%,#1b1b1f);box-shadow:inset 0 1px 0 #ffffff40,inset 0 -3px 0 #0008,0 18px 30px -10px #000c}
+.rc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:#c9c9d1;font-size:12px;font-weight:700}
+.rc-status{display:flex;align-items:center;gap:7px}
+.rc-status i{width:9px;height:9px;border-radius:50%;background:#35d07f;box-shadow:0 0 10px #35d07f}
+.is-printing .rc-status i{background:var(--red,#ff4d3d);box-shadow:0 0 10px var(--red,#ff4d3d);animation:rcBlink .5s steps(2) infinite}
+.rc-slot{height:12px;border-radius:12px;background:#050506;box-shadow:inset 0 3px 6px #000,0 1px 0 #ffffff26}
+.is-printing{animation:rcShake .18s linear infinite}
+
+/* paper */
+.rc-window{position:relative;z-index:3;margin:-19px 22px 0;overflow:hidden;filter:drop-shadow(0 18px 24px #0009)}
+.rc-paper{padding:26px 20px 34px;color:#17171a;background:#fff;text-align:center;font-size:13.5px;line-height:1.5;animation:rcFeed 3.2s steps(46) both;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.rc-paper h2{margin:0;font-family:var(--font-display,inherit);font-size:32px;letter-spacing:3px;color:#17171a}
+.rc-sub{margin:2px 0 14px;color:#66666d}
+.rc-row{display:flex;justify-content:space-between;gap:14px;text-align:left;padding:2px 0;color:#66666d}
+.rc-row span:last-child{color:#17171a;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.rc-meta{padding:10px 0;border-top:1px dashed #bbb}
+.rc-address{margin:0 0 10px;text-align:left;color:#66666d;overflow-wrap:anywhere}
+.rc-items{list-style:none;margin:0 0 10px;padding:0;border-block:1px dashed #bbb;text-align:left}
+.rc-items li{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:start;padding:12px 0}
+.rc-items li+li{border-top:1px solid #eee}
+.rc-thumb{width:56px;height:56px;border-radius:10px;overflow:hidden;background:#f3f3f4}
+.rc-thumb img{width:100%;height:100%;object-fit:contain}
+.rc-info{min-width:0}
+.rc-info strong{display:block;font-size:13.5px;line-height:1.35}
+.rc-info small{color:#66666d;font-size:12px}
+.rc-price{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rc-row.rc-off span{color:#178a4c}
+.rc-row.rc-total{margin-top:8px;padding-top:10px;border-top:1px dashed #bbb;color:#17171a;font-size:21px;font-weight:800}
+.rc-total span:last-child{font-weight:800}
+.rc-pay{display:inline-block;margin:14px 0 12px;padding:5px 14px;border:1.5px solid #17171a;border-radius:100px;font-weight:700;font-size:12.5px}
+.rc-bar{height:44px;margin:0 20px;background:repeating-linear-gradient(90deg,#17171a 0 2px,#fff 2px 4px,#17171a 4px 7px,#fff 7px 9px,#17171a 9px 10px,#fff 10px 13px)}
+.rc-code{margin:4px 0 0;font-size:12px}
+
+/* buttons: solid colours so they read on the dark backdrop */
+.rc-actions{position:sticky;bottom:0;z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 0 20px;background:linear-gradient(#10101300,#101013 35%)}
+.rc-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;border-radius:100px;font:700 15px var(--font-body,sans-serif);cursor:pointer}
+.rc-btn svg{width:18px;height:18px;flex:none}
+.rc-download{background:#fff;color:#17171a}
+.rc-next{background:var(--red,#ff4d3d);color:#fff}
+.rc-btn:hover{filter:brightness(.92)}
+.rc-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.rc-btn:disabled{opacity:.7;cursor:wait}
+
+@keyframes rcFeed{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes rcBlink{50%{opacity:.25}}
+@keyframes rcShake{50%{transform:translateY(1px)}}
+@media (max-width:380px){.rc-window{margin-inline:10px}.rc-actions{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rc-paper,.rc-printer,.rc-status i{animation:none!important}}

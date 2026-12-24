@@ -180,17 +180,10 @@
     },
     home: function () {
       return (
-        '<div class="ksk-hero ksk-dark"><span class="ksk ksk-hero-gadget"></span>' +
-        '<div class="ksk-container"><div class="ksk-hero-copy">' +
-        b("h22 accent pill", "width:140px") +
-        b("h52 w100") + b("h52 w75") +
-        '<div class="ksk-stack" style="gap:10px;margin-top:8px">' + b("h12 w100") + b("h12 w60") + "</div>" +
-        '<div class="ksk-chips">' +
-        b("h32 pill", "width:130px") + b("h32 pill", "width:120px") + b("h32 pill", "width:110px") +
-        "</div>" +
-        '<div class="ksk-row" style="margin-top:14px">' +
-        b("h52 pill accent", "width:170px") + b("h52 pill", "width:150px") +
-        "</div></div></div></div>" +
+        '<div class="ksk-hero"><div class="ksk-container"><div class="ksk-hero-copy">' +
+        '<div class="ksk-stack">' + b("h52 w75") + b("h52 w45") + "</div>" +
+        '<div class="ksk-stack">' + b("h12 w100") + b("h12 w60") + b("h52", "width:160px") + "</div>" +
+        '</div></div><span class="ksk ksk-hero-stage"></span></div>' +
         trust() +
         '<div class="ksk-container">' + sectionHead() + cards(4, 4) + "</div>"
       );

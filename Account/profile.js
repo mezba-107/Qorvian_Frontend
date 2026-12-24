@@ -882,7 +882,7 @@ function playLogoutGoodbye() {
   ov.style.setProperty("--bye-ms", wait - 300 + "ms");
   ov.innerHTML = `
     <div class="qv-bye-card">
-      ${logo ? `<img class="qv-bye-logo" src="${logo.getAttribute("src")}" alt="QORVIAN" />` : ""}
+      <img class="qv-bye-logo" src="/assets/logo-full-light.png" alt="QORVIAN" />
       <div class="qv-bye-check" aria-hidden="true">
         <svg viewBox="0 0 112 112" fill="none">
           <circle class="qv-bye-c-ring" cx="56" cy="56" r="52" stroke="#ff523b" stroke-width="3" />

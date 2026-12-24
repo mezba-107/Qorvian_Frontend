@@ -1,13 +1,13 @@
 :root{--ink:#0a0a0a;--accent:#ff523b;--accent-deep:#c8321d;--muted:#555;--line:#e8e8e8;--bg:#fff}
 *{box-sizing:border-box}
-body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
 .lg-top{border-bottom:1px solid var(--line);background:#fff}
 .lg-top-in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .lg-top img{height:32px;width:auto;display:block}
 .lg-top a.back{color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;border:1.5px solid var(--ink);padding:8px 16px;border-radius:999px}
 .lg-top a.back:hover,.lg-top a.back:focus-visible{background:var(--ink);color:#fff}
 main{max-width:880px;margin:0 auto;padding:40px 20px 72px}
-h1{font-family:"Bebas Neue",Poppins,sans-serif;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:0 0 6px;letter-spacing:.5px}
+h1{font-family:"Archivo",Archivo,sans-serif;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:0 0 6px;letter-spacing:.5px}
 .lg-date{color:var(--muted);font-size:14px;margin:0 0 28px}
 h2{font-size:22px;margin:36px 0 8px;scroll-margin-top:16px}
 p,li{font-size:16px}
@@ -19,7 +19,7 @@ a{color:var(--accent-deep)}
 .lg-foot{border-top:1px solid var(--line);padding:22px 20px;text-align:center;font-size:14px;color:var(--muted)}
 .lg-foot a{margin:0 8px}
 .lg-404{min-height:70vh;display:grid;place-items:center;text-align:center;padding:40px 20px}
-.lg-404 .big{font-family:"Bebas Neue",Poppins,sans-serif;font-size:clamp(96px,24vw,220px);line-height:1;margin:0;color:var(--ink)}
+.lg-404 .big{font-family:"Archivo",Archivo,sans-serif;font-size:clamp(96px,24vw,220px);line-height:1;margin:0;color:var(--ink)}
 .lg-404 .big span{color:var(--accent)}
 .btn{display:inline-block;margin:6px;padding:13px 28px;border-radius:999px;background:var(--accent);color:#0a0a0a;text-decoration:none;font-weight:700}
 .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}

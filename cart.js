@@ -1316,7 +1316,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   .product-card .wishlist-btn.active:not(.qfx-heart-pop) svg{animation:qbHeartIdle 2.4s ease-in-out infinite}
   @keyframes qbHeartIdle{0%,100%{transform:scale(1)}14%{transform:scale(1.14)}28%{transform:scale(1)}42%{transform:scale(1.08)}56%{transform:scale(1)}}
   .product-card .wishlist-btn:focus-visible{outline:3px solid rgba(255,45,85,.45);outline-offset:2px}
-  .qfx-plus{position:fixed;z-index:2147483000;pointer-events:none;font:800 13px/1 Poppins,system-ui,sans-serif;color:#fff;
+  .qfx-plus{position:fixed;z-index:2147483000;pointer-events:none;font:800 13px/1 Archivo,system-ui,sans-serif;color:#fff;
     padding:4px 9px;border-radius:999px;background:linear-gradient(135deg,#22c55e,#15803d);
     box-shadow:0 8px 16px -4px rgba(22,163,74,.7)}
 
@@ -1929,7 +1929,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     '<svg viewBox="0 0 24 24"><path d="M9 8V6.4a3 3 0 0 1 6 0V8" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round"/>' +
     '<path d="M5 8h14l-1 12.1a1.7 1.7 0 0 1-1.7 1.6H7.7A1.7 1.7 0 0 1 6 20.1L5 8z" fill="#fff"/>' +
     '<path d="M5.2 9.6h13.6" stroke="#ffd9cf" stroke-width="1.2"/>' +
-    '<text x="12" y="19" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="800" font-size="9" fill="#ff4a2e">Q</text></svg>';
+    '<text x="12" y="19" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="9" fill="#ff4a2e">Q</text></svg>';
+  // red shopping basket, same idea as the Bucket page
+  const BASKET_ICO =
+    '<svg viewBox="0 0 24 24"><path d="M6.5 10C6.8 4.5 9 2.5 12 2.5s5.2 2 5.5 7.5" fill="none" stroke="#2b2b30" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M2.5 9h19v2.6h-19z" fill="#fff"/><path d="M4 11.6h16L18.4 20.4a1.6 1.6 0 0 1-1.6 1.3H7.2a1.6 1.6 0 0 1-1.6-1.3z" fill="#fff"/>' +
+    '<path d="M8.5 14v5M12 14v5M15.5 14v5" stroke="#ff4a2e" stroke-width="1.6" stroke-linecap="round"/></svg>';
   const SPARK_ICO =
     '<svg viewBox="0 0 24 24"><path d="M12 0c.8 6.6 5.4 11.2 12 12-6.6.8-11.2 5.4-12 12-.8-6.6-5.4-11.2-12-12C6.6 11.2 11.2 6.6 12 0z" fill="#fff"/></svg>';
   const ARR_ICO =
@@ -1951,6 +1956,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       H = r.height;
     const B = Math.round(Math.min(36, H * 0.8)); // bag size
     const mouth = -B / 2 + B * 0.33; // y of the bag opening (from centre)
+    const toBucket = /bucket/i.test(url);
     btn._qbcHtml = btn.innerHTML;
     btn.style.minWidth = W + "px";
     btn.style.minHeight = H + "px";
@@ -1983,9 +1989,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       '<i class="qbc-item i1"></i><i class="qbc-item i2"></i><i class="qbc-item i3"></i>' +
       lines +
       spk +
-      `<span class="qbc-bag" style="width:${B}px;height:${B}px;margin:${-B / 2}px 0 0 ${-B / 2}px">${BAG_ICO}</span></span>` +
+      `<span class="qbc-bag" style="width:${B}px;height:${B}px;margin:${-B / 2}px 0 0 ${-B / 2}px">${toBucket ? BASKET_ICO : BAG_ICO}</span></span>` +
       '<span class="qbc-sweep"></span>' +
-      '<span class="qbc-done">Checkout' +
+      '<span class="qbc-done">' +
+      (toBucket ? "Let\u2019s fill it" : "Checkout") +
       ARR_ICO +
       "</span>";
     const q = (c) => btn.querySelector(c);
@@ -2163,7 +2170,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // header "Order Now" + cart drawer "Checkout" -> same animation
   document.addEventListener("click", (e) => {
     const a = e.target.closest(
-      '.header-actions a.btn-primary[href*="Checkout"], .cart-drawer-foot a.btn-primary[href*="Checkout"]',
+      '.header-actions a.btn-primary[href*="Checkout"], .cart-drawer-foot a.btn-primary[href*="Checkout"], .bk-till a[data-checkout]:not([aria-disabled="true"]), a.btn[href*="Bucket/bucket.html"]',
     );
     if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();

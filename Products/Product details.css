@@ -2,8 +2,8 @@
    QORVIAN — design system v2
    Palette: ink #0B0B0C / red #ff523b (+deep #d63b25) /
             paper #FFFFFF / stone #f4f4f4 / line #e8e8e8
-   Type: Bebas Neue for display headlines + wordmark,
-         Poppins for everything else (UI, body, labels).
+   Type: Archivo for display headlines + wordmark,
+         Archivo for everything else (UI, body, labels).
 =================================================== */
 
 :root {
@@ -33,8 +33,8 @@
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --font-display: "Bebas Neue", "Poppins", sans-serif;
-  --font-body: "Poppins", system-ui, sans-serif;
+  --font-display: "Archivo", "Archivo", sans-serif;
+  --font-body: "Archivo", system-ui, sans-serif;
 }
 
 *,

@@ -399,11 +399,13 @@ function bindCheckoutEvents(customer, savedAddresses) {
         customer.loyaltyRewardReady = false;
       }
       useLoyaltyReward = false;
+      const receiptLines = CART.map((i) => ({ ...i }));
       clearCart();
       document.querySelectorAll("[data-cart-count]").forEach((el) => {
         el.textContent = "0";
       });
       await scene.finish(saved);
+      await qoReceipt(saved, order, receiptLines);
       renderSuccess(saved);
     });
 }

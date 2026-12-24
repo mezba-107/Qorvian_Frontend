@@ -8,7 +8,7 @@
       content="Buy original smartphones, earbuds, smart watches, power banks and more online. Fast delivery all over Bangladesh with cash on delivery."
     />
     <link rel="canonical" href="https://qorviantech.vercel.app/" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#101214" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Qorvian" />
     <meta
@@ -91,29 +91,37 @@
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
     <link rel="preconnect" href="https://qorvian-backend.onrender.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/loading.css" />
     <script src="/loading.js"></script>
     <link rel="stylesheet" href="/a11y.css" />
+    <link rel="stylesheet" href="/product-card.css" />
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="stylesheet" href="/storefront.css" />
+  <link rel="preload" as="image" href="/assets/sound.webp">
   </head>
   <body>
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Headphones</span>
-        <span>Smart Watches</span>
-        <span>Power Banks</span>
-        <span>Gaming Gear</span>
-        <span>Chargers</span>
-        <span>Speakers</span>
-        <span>Headphones</span>
-        <span>Smart Watches</span>
-        <span>Power Banks</span>
-        <span>Gaming Gear</span>
-        <span>Chargers</span>
-        <span>Speakers</span>
+        <span>Cash on Delivery Available</span>
+        <span>Trusted Shopping</span>
+        <span>Best Price</span>
+        <span>All Over Bangladesh Delivery</span>
+        <span>Cash on Delivery Available</span>
+        <span>Trusted Shopping</span>
+        <span>Best Price</span>
+        <span>All Over Bangladesh Delivery</span>
+        <span>Cash on Delivery Available</span>
+        <span>Trusted Shopping</span>
+        <span>Best Price</span>
+        <span>All Over Bangladesh Delivery</span>
+        <span>Cash on Delivery Available</span>
+        <span>Trusted Shopping</span>
+        <span>Best Price</span>
+        <span>All Over Bangladesh Delivery</span>
       </div>
     </div>
     <script src="/ticker-bar.js"></script>
@@ -121,7 +129,7 @@
       <div class="container">
         <a href="/index.html" class="logo">
           <img
-            src="/assets/logo-full-light.png"
+            src="/assets/logo-full-dark.png"
             alt="QORVIAN"
             class="mark-img"
           />
@@ -130,6 +138,7 @@
         <nav class="main-nav">
           <a href="/index.html" class="active">Home</a>
           <a href="/Products/products.html">Collection</a>
+          <a href="/Bucket/bucket.html">Bucket</a>
           <a href="/Products/products.html#offers">Offers</a>
           <a href="/index.html#reviews">Reviews</a>
           <a href="/about.html">About Us</a>
@@ -233,37 +242,20 @@
       </div>
     </header>
 
-    <section class="hero">
-      <div class="hero-bg">
-        <div id="hero-gadget" class="hero-slideshow"></div>
-      </div>
-      <div class="hero-scrim"></div>
+    <section class="showcase" aria-label="Featured gadgets" aria-roledescription="carousel">
+      <div id="hero-gadget"></div>
       <div class="container">
-        <div class="hero-copy-wrap">
-          <p class="eyebrow">Premium Quality</p>
-          <h1>Gadgets<br />Made For You<span class="dot">.</span></h1>
-          <p class="hero-copy">
-            Smart. Reliable. Powerful. Smartphones, earbuds, smart watches and more, delivered all over Bangladesh with cash on delivery.
-          </p>
-
-          <div class="hero-cta-row">
-            <a href="/Products/products.html" class="btn btn-primary"
-              >Shop Now
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M9 18l6-6-6-6" /></svg
-            ></a>
-            <span class="hero-cta-note"
-              >Loved by gadgetheads across Bangladesh</span
-            >
-          </div>
-        </div>
+        <p class="eyebrow">Premium Gadgets</p>
+        <h1>Gadgets made <span>for you.</span></h1>
+        <p class="intro">Explore audio, gaming gear and smart accessories delivered across Bangladesh.</p>
+        <a class="btn btn-primary" href="/Products/products.html">Shop Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <button class="offer-trigger" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h9l10 10-9 9L3 12z"/><circle cx="8" cy="8" r="1"/></svg>View Offers</button>
+      </div>
+      <div class="slider-controls"></div>
+      <div class="arrows">
+        <button data-prev aria-label="Previous slide"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button data-pause aria-label="Pause slideshow"><svg viewBox="0 0 24 24" fill="currentColor"><path/></svg></button>
+        <button data-next aria-label="Next slide"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </section>
 
@@ -308,6 +300,13 @@
           </button>
           <div class="carousel-dots"></div>
         </div>
+      </div>
+    </section>
+
+    <section class="section category-section" data-category-section hidden>
+      <div class="container">
+        <div class="section-head"><h2>Shop by category</h2></div>
+        <div class="category-grid" data-category-grid></div>
       </div>
     </section>
 
@@ -371,13 +370,34 @@
       </div>
     </section>
 
-    <section class="section" id="collection">
+    <section class="section shop-floor" id="collection">
       <div class="container">
         <div class="section-head">
-          <h2>Our Collection</h2>
+          <h2>Our collection</h2>
           <a href="/Products/products.html" class="view-all">View All</a>
         </div>
         <div class="product-grid" data-grid></div>
+      </div>
+    </section>
+
+
+    <section class="bucket-teaser">
+      <div class="container">
+        <div class="bucket-teaser-panel">
+          <div class="bucket-teaser-copy">
+            <h2>Fill your bucket.</h2>
+            <p>
+              Pick gadgets off the moving belt, drop them in the basket and
+              check out everything in one go.
+            </p>
+            <a href="/Bucket/bucket.html" class="btn btn-primary">Open the bucket</a>
+          </div>
+          <div class="bucket-teaser-art" aria-hidden="true">
+            <img src="/Bucket/img/basket-back.webp" alt="" loading="lazy" />
+            <div class="bucket-teaser-items" data-bucket-items></div>
+            <img src="/Bucket/img/basket-front.webp" alt="" loading="lazy" />
+          </div>
+        </div>
       </div>
     </section>
 
@@ -386,7 +406,7 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Why Choose Us</p>
-            <h2>Why Gadget fans Choose QORVIAN</h2>
+            <h2>Why gadget fans choose Qorvian</h2>
           </div>
         </div>
         <div class="features-bento">
@@ -467,7 +487,7 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Testimonials</p>
-            <h2>What Our Customers Say</h2>
+            <h2>What our customers say</h2>
           </div>
         </div>
         <div class="reviews-grid" data-reviews></div>
@@ -540,12 +560,14 @@
     </footer>
 
     <script src="/data.js"></script>
+    <script src="/product-card.js"></script>
     <script src="/offer-timer-bar.js"></script>
     <script src="/cart.js"></script>
     <script src="/header.js"></script>
     <script src="/auth.js"></script>
     <script src="/loyalty-congrats.js" defer></script>
     <script src="/offer-popup.js"></script>
+    <script src="/showcase.js"></script>
     <script src="/script.js"></script>
     <script src="/animate.js"></script>
     <script src="/site-extras.js" defer></script>

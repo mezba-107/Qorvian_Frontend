@@ -40,6 +40,28 @@
 
   let query = "";
   let mainImage = "";
+  let cutout = "";
+  function renderCutout() {
+    document.querySelector("[data-cutout-preview]").innerHTML = cutout
+      ? `<img src="${escapeHTML(cutout)}" alt="Bucket page photo" />`
+      : `<span class="admin-image-empty">No image</span>`;
+    document.querySelector("[data-remove-cutout]").hidden = !cutout;
+  }
+  document.querySelector("[data-cutout-input]").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      cutout = await uploadImage(file, "products");
+      renderCutout();
+    } catch (err) {
+      showToast(err.message || "Couldn't upload that image");
+    }
+  });
+  document.querySelector("[data-remove-cutout]").addEventListener("click", () => {
+    cutout = "";
+    renderCutout();
+  });
   let gallery = [];
   let stockMap = {}; // { "40": 5, "41": 0, ... } — only meaningful while tracking is on
 
@@ -349,6 +371,7 @@
       form.sizes.value = (product.sizes || []).join(", ");
       form.defaultSize.value = product.defaultSize || "";
       mainImage = product.image || "";
+      cutout = product.cutout || "";
       gallery = (product.gallery || []).slice(0, 8);
       stockToggle.checked = !!product.stock;
       stockMap = { ...(product.stock || {}) };
@@ -366,6 +389,7 @@
       form.tone.value = "#1a1a1a";
       form.toneColor.value = "#1a1a1a";
       mainImage = "";
+      cutout = "";
       gallery = [];
       stockToggle.checked = false;
       stockMap = {};
@@ -375,6 +399,7 @@
     applyVariantMode();
     hideNewCategoryRow();
     renderMainImagePreview();
+    renderCutout();
     renderGalleryPreview();
     renderStockGrid();
     overlay.classList.add("show");
@@ -398,7 +423,7 @@
       // checkboxes (categories) share one name — keep all of them
       data[k] = k in data ? [].concat(data[k], v) : v;
     });
-    return JSON.stringify({ data, mainImage, gallery, stockMap });
+    return JSON.stringify({ data, cutout, mainImage, gallery, stockMap });
   }
   function isDirty() {
     return getFormState() !== formSnapshot;
@@ -534,6 +559,7 @@
       discount,
       tone: fd.get("tone").trim() || "#1a1a1a",
       image: mainImage || "",
+      cutout,
       gallery: gallery.slice(),
       description: fd.get("description").trim(),
       features,

@@ -120,7 +120,7 @@ html.ksk-lock {
 
 /* ---------- header ---------- */
 .ksk-header {
-  background: var(--ink, #0b0b0c);
+  background: var(--ink, #101214);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   position: relative;
 }
@@ -164,32 +164,21 @@ html.ksk-lock {
 
 /* ---------- hero (home) ---------- */
 .ksk-hero {
-  position: relative;
-  background: #0b0b0c;
-  height: 560px;
-  overflow: hidden;
-}
-.ksk-hero .ksk-container {
-  height: 100%;
-  display: flex;
-  align-items: center;
+  padding-top: 52px;
+  background: var(--stone, #eef0f2);
 }
 .ksk-hero-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: min(520px, 100%);
-  position: relative;
-  z-index: 2;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 64px;
 }
-.ksk-hero-gadget {
-  position: absolute;
-  right: 6%;
-  top: 50%;
-  width: min(46%, 560px);
-  aspect-ratio: 1.5 / 1;
-  transform: translateY(-50%) rotate(-8deg);
-  border-radius: 46% 54% 50% 50% / 60% 55% 45% 40%;
+.ksk-hero-stage {
+  display: block;
+  width: calc(100% - 48px);
+  max-width: 1344px;
+  margin: 40px auto 0;
+  aspect-ratio: 2.7 / 1;
+  border-radius: 24px;
 }
 .ksk-chips {
   display: flex;
@@ -410,8 +399,7 @@ html.ksk-lock {
   .ksk-trust .ksk-container { grid-template-columns: repeat(2, 1fr); }
   .ksk-trust-item:nth-child(3) { border-left: none; }
   .ksk-nav { display: none; }
-  .ksk-hero { height: 480px; }
-  .ksk-hero-gadget { opacity: 0.5; right: -10%; width: 70%; }
+  .ksk-hero-copy { grid-template-columns: 1fr; gap: 20px; }
   .ksk-split,
   .ksk-split.checkout,
   .ksk-split.account {
@@ -424,8 +412,7 @@ html.ksk-lock {
   .ksk-header .ksk-container { height: 64px; }
   .ksk-header img { height: 28px; }
   .ksk-grid { gap: 14px; }
-  .ksk-hero { height: 420px; }
-  .ksk-hero-gadget { display: none; }
+  .ksk-hero-stage { aspect-ratio: 4 / 5; }
   .ksk-head { margin: 36px 0 22px; }
   .ksk-trust-item { padding: 18px 12px; }
   .ksk-pbody { padding: 14px; }
@@ -457,7 +444,7 @@ html.ksk-lock {
 .ksk-asidebar {
   width: 240px;
   flex: none;
-  background: var(--ink, #0b0b0c);
+  background: var(--ink, #101214);
   padding: 22px 0;
   display: flex;
   flex-direction: column;
@@ -660,7 +647,7 @@ html.ksk-lock {
 .ksk-login {
   min-height: 100%;
   height: 100%;
-  background: var(--ink, #0b0b0c);
+  background: var(--ink, #101214);
   display: flex;
   align-items: center;
   justify-content: center;

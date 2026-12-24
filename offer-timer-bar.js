@@ -121,7 +121,7 @@
       .kvx-otb {
         background: #0d0d0d;
         color: #fff;
-        font-family: "Poppins", sans-serif;
+        font-family: "Archivo", sans-serif;
         position: relative;
         z-index: 60;
       }

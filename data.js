@@ -1049,7 +1049,7 @@ async function deleteCustomer(id) {
 let PRODUCT_REVIEWS_STORE = [];
 async function loadReviews(productId) {
   const path = productId ? `/reviews?productId=${productId}` : "/reviews";
-  PRODUCT_REVIEWS_STORE = await apiPublic(path);
+  PRODUCT_REVIEWS_STORE = productId ? await apiPublic(path) : await apiAdmin(path);
   return PRODUCT_REVIEWS_STORE;
 }
 function getReviewsForProduct(productId) {
@@ -1417,3 +1417,12 @@ function enableImageLightbox(container) {
   `;
   document.head.appendChild(style);
 })();
+
+/* Live Server / local preview has no /product rewrite, so open the page file directly. */
+if (typeof document !== "undefined" && /^(localhost|127\.|192\.168\.)/.test(location.hostname)) {
+  const fixProductLink = (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="/product?"]');
+    if (a) a.setAttribute("href", a.getAttribute("href").replace("/product?", "/Products/Product%20details.html?"));
+  };
+  ["click", "auxclick", "contextmenu"].forEach((t) => document.addEventListener(t, fixProductLink, true));
+}

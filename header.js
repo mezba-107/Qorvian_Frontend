@@ -11,8 +11,10 @@
 =================================================== */
 
 /* ---- Contact links (Facebook Page / Messenger / WhatsApp) ---- */
-const KIVIX_FACEBOOK_URL = "https://www.facebook.com/share/19sgbu2EA8/?mibextid=wwXIfr"; // your Facebook Page link
-const KIVIX_MESSENGER_URL = "https://www.facebook.com/share/19sgbu2EA8/?mibextid=wwXIfr"; // Messenger link (tip: if you have m.me/YOUR-PAGE-USERNAME, put it here)
+const KIVIX_FACEBOOK_URL =
+  "https://www.facebook.com/share/19sgbu2EA8/?mibextid=wwXIfr"; // your Facebook Page link
+const KIVIX_MESSENGER_URL =
+  "https://www.facebook.com/share/19sgbu2EA8/?mibextid=wwXIfr"; // Messenger link (tip: if you have m.me/YOUR-PAGE-USERNAME, put it here)
 const KIVIX_WHATSAPP_URL = "https://wa.me/8801842385257"; // WhatsApp: 01842385257
 /* ----------------------------------------------------- */
 
@@ -180,6 +182,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 =================================================== */
 (function () {
   const ICONS = {
+    bucket:
+      '<path d="M4 9h16l-1.6 10.2a1 1 0 0 1-1 .8H6.6a1 1 0 0 1-1-.8L4 9Z"/><path d="M8 9l3-5M16 9l-3-5"/>',
     home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
     collection:
       '<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
@@ -210,7 +214,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 .qv-menu-overlay{position:fixed;inset:0;z-index:340;background:rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .3s ease}
 .qv-menu-overlay.show{opacity:1;pointer-events:auto}
-.qv-menu{position:absolute;top:0;left:0;right:0;max-height:100%;overflow-y:auto;background:#0b0b0c;color:#fff;border-radius:0 0 28px 28px;border-bottom:1px solid #26262a;transform:translateY(-102%);transition:transform .42s cubic-bezier(.16,1,.3,1);font-family:"Poppins",system-ui,sans-serif}
+.qv-menu{position:absolute;top:0;left:0;right:0;max-height:100%;overflow-y:auto;background:#0b0b0c;color:#fff;border-radius:0 0 28px 28px;border-bottom:1px solid #26262a;transform:translateY(-102%);transition:transform .42s cubic-bezier(.16,1,.3,1);font-family:"Archivo",system-ui,sans-serif}
 .qv-menu-overlay.show .qv-menu{transform:translateY(0)}
 .qv-menu-head{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 16px;background:#0b0b0c;border-bottom:1px solid #1d1d1e}
 .qv-menu-head img{height:32px;width:auto;display:block;margin-left:2px}
@@ -249,9 +253,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 .qv-menu-foot{margin-top:16px}
 .qv-cta-wrap{display:block!important}
-.qv-menu-foot .header-actions .btn-primary.qv-menu-cta{display:flex!important;width:100%;padding:15px;font-size:14.5px}
+.qv-menu-foot .header-actions .btn-primary.qv-menu-cta{display:flex!important;margin-left:0;width:100%;padding:15px;font-size:14.5px}
 .qv-menu-note{margin-top:10px;text-align:center;font-size:11.5px;color:#777}
-@media (min-width:721px){.qv-menu-overlay{display:none}}
+@media (min-width:1101px){.qv-menu-overlay{display:none}}
 @media (prefers-reduced-motion:reduce){.qv-menu,.qv-tile{transition:none!important}}
 `;
 
@@ -261,6 +265,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const SUBS = {
     home: "Back to start",
     collection: "Shop all gadgets",
+    bucket: "Build your kit",
     offers: "Hot deals",
     reviews: "Customer love",
     about: "Our story",
@@ -275,6 +280,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   function iconKey(label) {
     const t = label.toLowerCase();
     if (t.includes("collection")) return "collection";
+    if (t.includes("bucket")) return "bucket";
     if (t.includes("offer")) return "offers";
     if (t.includes("review")) return "reviews";
     if (t.includes("about")) return "about";
@@ -303,7 +309,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     home.href = "/index.html";
     if (logo) {
       const img = document.createElement("img");
-      img.src = logo.getAttribute("src");
+      img.src = "/assets/logo-full-light.png";
       img.alt = "QORVIAN";
       home.appendChild(img);
     } else {
@@ -437,7 +443,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
   window.addEventListener("resize", () => {
     if (
-      window.innerWidth > 720 &&
+      window.innerWidth > 1100 &&
       overlay &&
       overlay.classList.contains("show")
     )
@@ -447,4 +453,25 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", init);
   else init();
+})();
+
+/* Hide the wishlist / cart counter while it is 0. */
+(function () {
+  function watch() {
+    document
+      .querySelectorAll(".header-actions .cart-badge")
+      .forEach((badge) => {
+        const sync = () =>
+          badge.classList.toggle("is-zero", !Number(badge.textContent));
+        new MutationObserver(sync).observe(badge, {
+          childList: true,
+          characterData: true,
+          subtree: true,
+        });
+        sync();
+      });
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", watch);
+  else watch();
 })();

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Fill your Qorvian bucket with gadgets. Cash on delivery all over Bangladesh."
+    />
+
+    <link
+      rel="canonical"
+      href="https://qorviantech.vercel.app/Bucket/bucket.html"
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Qorvian" />
+    <meta property="og:title" content="Bucket — Qorvian" />
+    <meta
+      property="og:description"
+      content="Fill your Qorvian bucket with gadgets. Cash on delivery all over Bangladesh."
+    />
+    <meta
+      property="og:url"
+      content="https://qorviantech.vercel.app/Bucket/bucket.html"
+    />
+    <meta
+      property="og:image"
+      content="https://qorviantech.vercel.app/assets/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bucket — Qorvian" />
+    <meta
+      name="twitter:description"
+      content="Fill your Qorvian bucket with gadgets. Cash on delivery all over Bangladesh."
+    />
+    <meta
+      name="twitter:image"
+      content="https://qorviantech.vercel.app/assets/og-image.png"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/assets/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script src="/site-config.js"></script>
+    <title>Bucket | QORVIAN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="/Bucket/img/room.webp" />
+    <link rel="stylesheet" href="/Checkout/Checkout.css" />
+    <link rel="stylesheet" href="/Bucket/bucket.css" />
+    <link rel="stylesheet" href="/loading.css" />
+    <script src="/loading.js"></script>
+    <link rel="stylesheet" href="/a11y.css" />
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="stylesheet" href="/storefront.css" />
+  </head>
+  <body>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Cash on Delivery Available</span>
+        <span>Trusted Shopping</span>
+        <span>Best Price</span>
+        <span>All Over Bangladesh Delivery</span>
+        <span>Cash on Delivery Available</span>
+        <span>Trusted Shopping</span>
+        <span>Best Price</span>
+        <span>All Over Bangladesh Delivery</span>
+        <span>Cash on Delivery Available</span>
+        <span>Trusted Shopping</span>
+        <span>Best Price</span>
+        <span>All Over Bangladesh Delivery</span>
+        <span>Cash on Delivery Available</span>
+        <span>Trusted Shopping</span>
+        <span>Best Price</span>
+        <span>All Over Bangladesh Delivery</span>
+      </div>
+    </div>
+    <script src="/ticker-bar.js"></script>
+    <header class="site-header">
+      <div class="container">
+        <a href="/index.html" class="logo">
+          <img
+            src="/assets/logo-full-dark.png"
+            alt="QORVIAN"
+            class="mark-img"
+          />
+        </a>
+
+        <nav class="main-nav">
+          <a href="/index.html">Home</a>
+          <a href="/Products/products.html">Collection</a>
+          <a href="/Bucket/bucket.html" class="active" aria-current="page"
+            >Bucket</a
+          >
+          <a href="/Products/products.html#offers">Offers</a>
+          <a href="/index.html#reviews">Reviews</a>
+          <a href="/about.html">About Us</a>
+          <span class="nav-contact" data-contact-menu
+            ><a href="/index.html#contact" data-contact-toggle>Contact</a></span
+          >
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-btn" aria-label="Search" data-search-toggle>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.3-4.3" />
+            </svg>
+          </button>
+          <button
+            class="icon-btn"
+            type="button"
+            aria-label="Wishlist"
+            data-wishlist-toggle-drawer
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"
+              /></svg
+            ><span class="cart-badge" data-wishlist-count>0</span>
+          </button>
+          <button
+            class="icon-btn"
+            type="button"
+            aria-label="Cart"
+            data-cart-toggle
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="9" cy="21" r="1.4" />
+              <circle cx="18" cy="21" r="1.4" />
+              <path
+                d="M2 3h2l2.6 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 7H6"
+              /></svg
+            ><span class="cart-badge" data-cart-count>0</span>
+          </button>
+          <div class="profile-menu" data-profile-menu>
+            <button
+              class="icon-btn"
+              type="button"
+              aria-label="Account"
+              data-profile-toggle
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+              </svg>
+            </button>
+            <div class="profile-dropdown" data-profile-dropdown hidden>
+              <button type="button" data-profile-login>Login</button>
+              <button type="button" data-profile-signup>Create Account</button>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="/Checkout/Checkout.html"
+            >Order Now</a
+          >
+          <button class="nav-toggle" aria-label="Menu">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="bk">
+      <section class="bk-shop">
+        <div class="bk-wall">
+          <div class="bk-case bk-case-left" data-niche="2,2"></div>
+          <div class="bk-center">
+            <div class="bk-head">
+              <h1>Fill your <span>bucket.</span></h1>
+              <p>
+                Tap a display item for details. Drag from the belt into the
+                basket.
+              </p>
+            </div>
+            <div class="bk-case" data-niche="3"></div>
+          </div>
+          <div class="bk-case bk-case-right" data-niche="2,2"></div>
+        </div>
+        <div class="bk-belt">
+          <div class="bk-deck" aria-hidden="true"><i></i></div>
+          <div class="bk-rail" data-rollers aria-hidden="true"></div>
+          <div class="bk-track" data-track>
+            <p class="bk-note">Loading gadgets...</p>
+          </div>
+        </div>
+      </section>
+      <section class="bk-counter">
+        <div class="bk-intro">
+          <h2>Build your kit.</h2>
+          <p>Drag an item back to the shop to take it out.</p>
+          <button
+            type="button"
+            class="bk-pause"
+            data-belt-pause
+            aria-pressed="false"
+          >
+            Pause belt
+          </button>
+        </div>
+        <div class="bk-basket" data-basket>
+          <img
+            class="bk-back"
+            src="/Bucket/img/basket-back.webp"
+            alt=""
+            width="792"
+            height="704"
+            draggable="false"
+          />
+          <div class="bk-inside" data-inside></div>
+          <img
+            class="bk-front"
+            src="/Bucket/img/basket-front.webp"
+            alt=""
+            width="792"
+            height="704"
+            draggable="false"
+          />
+          <img
+            class="bk-logo"
+            src="/assets/logo-wordmark-light.png"
+            alt=""
+            draggable="false"
+          />
+        </div>
+        <div class="bk-till">
+          <div class="bk-lcd">
+            <span>Order total</span
+            ><strong data-total aria-live="polite"></strong>
+          </div>
+          <ul data-lines></ul>
+          <a
+            class="btn btn-primary btn-block"
+            href="/Checkout/Checkout.html"
+            data-checkout
+            >Checkout</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <h4>QORVIAN</h4>
+            <p>
+              Smart, reliable and powerful gadgets, delivered all over
+              Bangladesh with cash on delivery.
+            </p>
+          </div>
+          <div>
+            <h4>Shop</h4>
+            <div class="footer-links">
+              <a href="/Products/products.html">All Gadgets</a>
+              <a href="/Products/products.html#offers">Offers</a>
+              <a href="/index.html">New Arrivals</a>
+            </div>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <div class="footer-links">
+              <a href="/about.html">About Us</a>
+              <a href="/index.html#reviews">Reviews</a>
+              <span class="nav-contact footer-contact" data-contact-menu
+                ><a href="/index.html#contact" data-contact-toggle
+                  >Contact</a
+                ></span
+              >
+            </div>
+          </div>
+          <div>
+            <h4>Support</h4>
+            <div class="footer-links">
+              <a href="/terms.html#delivery">Delivery Info</a>
+              <a href="/terms.html#returns">Returns Policy</a>
+              <a href="/terms.html#faq">FAQs</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 QORVIAN. All rights reserved.</span>
+          <span
+            ><a href="/privacy.html">Privacy Policy</a> ·
+            <a href="/terms.html">Terms &amp; Conditions</a> ·
+            <a href="#" data-qv-cookie-settings>Cookie settings</a></span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="/data.js"></script>
+    <script src="/offer-timer-bar.js"></script>
+    <script src="/cart.js"></script>
+    <script src="/header.js"></script>
+    <script src="/auth.js"></script>
+    <script src="/loyalty-congrats.js" defer></script>
+    <script src="/Bucket/bucket.js"></script>
+    <script src="/offer-popup.js"></script>
+    <script src="/animate.js"></script>
+    <script src="/site-extras.js" defer></script>
+  </body>
+</html>

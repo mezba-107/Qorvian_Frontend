@@ -30,7 +30,7 @@
     var s = document.createElement("style");
     s.id = "qv-lc-css";
     s.textContent = [
-      ".qv-lc{position:fixed;inset:0;z-index:99999;display:flex;padding:20px;overflow:auto;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.075),rgba(8,8,9,.96) 62%),#070708;backdrop-filter:blur(10px);opacity:0;transition:opacity .5s ease;font-family:'Poppins',system-ui,sans-serif;color:#fff}",
+      ".qv-lc{position:fixed;inset:0;z-index:99999;display:flex;padding:20px;overflow:auto;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.075),rgba(8,8,9,.96) 62%),#070708;backdrop-filter:blur(10px);opacity:0;transition:opacity .5s ease;font-family:'Archivo',system-ui,sans-serif;color:#fff}",
       ".qv-lc.show{opacity:1}",
       ".qv-lc *{box-sizing:border-box}",
       ".qv-lc canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}",
@@ -76,7 +76,7 @@
       ".qv-lc-ticket:after{content:'';position:absolute;top:-30%;bottom:-30%;left:-60%;width:36%;background:linear-gradient(100deg,transparent,rgba(0,0,0,.07),transparent);transform:skewX(-20deg)}",
       ".qv-lc.open .qv-lc-ticket:after{animation:qvLcShine 3s 1.4s ease-in-out infinite}",
       ".qv-lc-ticket small{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:#85858c;font-weight:600}",
-      ".qv-lc-ticket strong{display:flex;align-items:baseline;gap:6px;font-family:'Bebas Neue','Poppins',sans-serif;font-weight:400;line-height:.95}",
+      ".qv-lc-ticket strong{display:flex;align-items:baseline;gap:6px;font-family:'Archivo','Archivo',sans-serif;font-weight:400;line-height:.95}",
       ".qv-lc-ticket strong .n{font-size:66px;letter-spacing:.01em;min-width:1.1ch;text-align:right;color:#ff523b}",
       ".qv-lc-ticket strong .p{font-size:36px;margin-left:-3px;color:#ff523b}",
       ".qv-lc-ticket strong .o{font-size:34px;color:#0b0b0c}",
@@ -94,7 +94,7 @@
       ".qv-lc-content{opacity:0;transform:translateY(20px);visibility:hidden;transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1)}",
       ".qv-lc.done .qv-lc-content{opacity:1;transform:none;visibility:visible}",
       ".qv-lc-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#cfcfd5;font-weight:600}",
-      ".qv-lc h2{font-family:'Bebas Neue','Poppins',sans-serif;font-weight:400;font-size:46px;line-height:1;margin:12px 0 8px;letter-spacing:.015em;color:#fff}",
+      ".qv-lc h2{font-family:'Archivo','Archivo',sans-serif;font-weight:400;font-size:46px;line-height:1;margin:12px 0 8px;letter-spacing:.015em;color:#fff}",
       ".qv-lc h2 span{color:#ff523b}",
       ".qv-lc p{margin:0 auto 14px;max-width:340px;font-size:14px;line-height:1.6;color:#b9b9c0}",
       ".qv-lc p b{color:#fff}",
@@ -103,7 +103,7 @@
       ".qv-lc-stamps i svg{width:13px;height:13px;stroke:#fff}",
       ".qv-lc-stamps i.g{background:#ff523b;border-color:#ff523b;color:#fff;font-size:9px;font-weight:700}",
       ".qv-lc.done .qv-lc-stamps i{animation:qvLcPop .55s cubic-bezier(.16,1.7,.3,1) forwards}",
-      ".qv-lc-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:999px;background:#ff523b;color:#fff;font:600 15px 'Poppins',sans-serif;padding:15px;cursor:pointer;box-shadow:0 10px 24px -12px rgba(255,82,59,.8);transition:transform .2s,background .2s}",
+      ".qv-lc-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:999px;background:#ff523b;color:#fff;font:600 15px 'Archivo',sans-serif;padding:15px;cursor:pointer;box-shadow:0 10px 24px -12px rgba(255,82,59,.8);transition:transform .2s,background .2s}",
       ".qv-lc-btn:hover{transform:translateY(-2px);background:#e8412b}",
       ".qv-lc-btn svg{width:18px;height:18px;transition:transform .2s}",
       ".qv-lc-btn:hover svg{transform:translateX(4px)}",
@@ -112,7 +112,7 @@
       ".qv-lc.done .qv-lc-bar i{animation:qvLcBar " +
         REDIRECT_MS +
         "ms linear forwards}",
-      ".qv-lc-skip{display:block;margin:14px auto 0;background:none;border:0;color:#8d8d94;font:500 12px 'Poppins',sans-serif;cursor:pointer;padding:6px 12px}",
+      ".qv-lc-skip{display:block;margin:14px auto 0;background:none;border:0;color:#8d8d94;font:500 12px 'Archivo',sans-serif;cursor:pointer;padding:6px 12px}",
       ".qv-lc-skip:hover{color:#fff}",
 
       /* ---------- keyframes ---------- */

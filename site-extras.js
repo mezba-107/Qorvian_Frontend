@@ -52,10 +52,10 @@
   };
 
   var css =
-    ".qv-cc{position:fixed;left:12px;right:12px;bottom:12px;z-index:100000;max-width:720px;margin:0 auto;background:#0a0a0a;color:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.35);font:14px/1.5 Poppins,system-ui,sans-serif}" +
+    ".qv-cc{position:fixed;left:12px;right:12px;bottom:12px;z-index:100000;max-width:720px;margin:0 auto;background:#0a0a0a;color:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.35);font:14px/1.5 Archivo,system-ui,sans-serif}" +
     ".qv-cc p{margin:0 0 12px}.qv-cc a{color:#ff7a66;text-decoration:underline}" +
     ".qv-cc-row{display:flex;gap:10px;flex-wrap:wrap}" +
-    ".qv-cc button{cursor:pointer;border-radius:999px;padding:10px 20px;font:600 14px Poppins,system-ui,sans-serif;border:1.5px solid #fff;background:transparent;color:#fff}" +
+    ".qv-cc button{cursor:pointer;border-radius:999px;padding:10px 20px;font:600 14px Archivo,system-ui,sans-serif;border:1.5px solid #fff;background:transparent;color:#fff}" +
     ".qv-cc button.qv-yes{background:#ff523b;border-color:#ff523b;color:#0a0a0a}" +
     ".qv-cc button:focus-visible{outline:3px solid #fff;outline-offset:2px}";
   function banner() {
@@ -99,7 +99,7 @@
   var saved = read();
   if (saved && saved.analytics) startAnalytics();
   function init() {
-    if (!read()) banner();
+    if (gaOk && !read()) banner();
     document.addEventListener("click", function (e) {
       var t = e.target.closest && e.target.closest("[data-qv-cookie-settings]");
       if (t) { e.preventDefault(); banner(); }
